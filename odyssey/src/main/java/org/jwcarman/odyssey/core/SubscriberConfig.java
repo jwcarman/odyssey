@@ -25,12 +25,12 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
  * chaining inside the lambda.
  *
  * <p>The subscription's <strong>starting position</strong> is deliberately not on this interface --
- * it is encoded in which {@code Odyssey} method the caller chose:
+ * it is encoded in which {@link OdysseyStream} method the caller chose:
  *
  * <ul>
- *   <li>{@code odyssey.subscribe(...)} -- live tail from the current head
- *   <li>{@code odyssey.resume(..., lastEventId)} -- resume after a known entry id
- *   <li>{@code odyssey.replay(..., count)} -- replay the last {@code count} entries first
+ *   <li>{@link OdysseyStream#subscribe(SubscriberCustomizer)} -- live tail from the current head
+ *   <li>{@link OdysseyStream#resume(String, SubscriberCustomizer)} -- resume after a known entry id
+ *   <li>{@link OdysseyStream#replay(int, SubscriberCustomizer)} -- replay the last entries first
  * </ul>
  *
  * <p>What this config controls:
@@ -109,7 +109,9 @@ public interface SubscriberConfig<T> {
 
   /**
    * Register a side effect callback for the {@link SseEventMapper.TerminalState.Errored} state. The
-   * callback receives the backend error that terminated the subscription.
+   * callback receives the error that ended the subscription: a backend failure, a stored event that
+   * could not be read, or an exception thrown by the mapper or the {@link
+   * #onSubscribe(SubscribeHook)} hook.
    *
    * @param action the callback to invoke; exceptions are logged and swallowed
    * @return this config, for chaining
@@ -120,7 +122,8 @@ public interface SubscriberConfig<T> {
    * Register a side effect callback for the {@link SseEventMapper.TerminalState.Cancelled} state.
    * Fires when the subscription is torn down locally (Spring context shutdown, Substrate shutdown
    * coordinator, or an explicit source cancel) rather than because the journal itself reached a
-   * terminal state.
+   * terminal state. It does not fire when the connection ends first, because the client went away
+   * or the emitter timed out.
    *
    * @param action the callback to invoke; exceptions are logged and swallowed
    * @return this config, for chaining
@@ -132,8 +135,8 @@ public interface SubscriberConfig<T> {
    * and before any journal events are delivered. The hook receives the underlying {@link
    * SseEmitter} so it can write a synthetic first event (e.g., an instance identifier in a
    * multi-host deployment, a schema version, or any other per-subscription header). Exceptions
-   * thrown by the hook terminate the subscription with an error, the same as any other writer
-   * failure.
+   * thrown by the hook end the subscription in the {@link SseEventMapper.TerminalState.Errored}
+   * state, except an {@link IOException}, which counts as a client disconnect.
    *
    * @param action the hook to invoke; receives the SSE emitter
    * @return this config, for chaining

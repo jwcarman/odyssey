@@ -15,11 +15,22 @@ All notable changes to this project will be documented in this file.
 - The build inherits `org.jwcarman:oss-parent`. The published pom therefore has a parent again, and
   now declares `substrate-api`, `spring-boot`, `spring-context` and `spring-core`, which Odyssey
   uses directly. The dependencies and versions you get are the same.
+- A keep-alive that is zero or negative, and a negative timeout, are rejected: as a property when the
+  application starts, on a subscriber when it is set. A zero keep-alive used to send keep-alives
+  without pause.
+- A null passed to a `SubscriberConfig` setter is rejected there, rather than failing later.
 
 ### Fixed
 
 - The README's quick start left out `codec-autoconfigure`, without which an application does not
   start.
+- An exception thrown by a subscriber callback such as `onCompleted` is logged, as documented. It
+  used to turn a stream that ended normally into an error.
+- A stored event that cannot be read, and a mapper or `onSubscribe` hook that throws, now reach the
+  `Errored` state: the mapper can send a closing event, and `onErrored` runs. Both were skipped.
+- `onCancelled` no longer fires when the client goes away or the emitter times out, and the mapper
+  is no longer asked for a closing event it could not send. It now does fire when the instance shuts
+  down while the subscriber is busy.
 
 ## [0.11.0] - 2026-09-22
 

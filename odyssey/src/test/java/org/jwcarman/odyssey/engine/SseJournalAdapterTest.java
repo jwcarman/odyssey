@@ -28,6 +28,7 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -214,6 +215,61 @@ class SseJournalAdapterTest {
 
     verify(source, timeout(2000)).cancel();
     verify(emitter, timeout(2000)).complete();
+  }
+
+  @Test
+  void treatsAnAlreadyCompletedEmitterAsADisconnect() throws Exception {
+    AtomicReference<Throwable> reported = new AtomicReference<>();
+    DefaultSubscriberConfig<TestData> config = defaultConfig();
+    config.onErrored(reported::set);
+    doThrow(new IllegalStateException("ResponseBodyEmitter has already completed"))
+        .when(emitter)
+        .send(any(SseEmitter.SseEventBuilder.class));
+
+    newAdapter(config).begin();
+
+    verify(emitter, timeout(2000)).complete();
+    verify(source).cancel();
+    assertThat(reported.get()).isNull();
+  }
+
+  @Test
+  void reportsAFrameThatCannotBeWrittenAsAnError() throws Exception {
+    AtomicReference<Throwable> reported = new AtomicReference<>();
+    DefaultSubscriberConfig<TestData> config = defaultConfig();
+    config.onErrored(reported::set);
+    IllegalStateException failure =
+        new IllegalStateException("Failed to send", new IllegalArgumentException("no converter"));
+    doThrow(failure).when(emitter).send(any(SseEmitter.SseEventBuilder.class));
+
+    newAdapter(config).begin();
+
+    verify(emitter, timeout(2000)).completeWithError(failure);
+    verify(source).cancel();
+    assertThat(reported.get()).isSameAs(failure);
+  }
+
+  @Test
+  void ignoresAMapperFailureOnceTheConnectionHasEnded() throws Exception {
+    AtomicReference<SseJournalAdapter<TestData>> adapter = new AtomicReference<>();
+    AtomicReference<Throwable> reported = new AtomicReference<>();
+    DefaultSubscriberConfig<TestData> config = defaultConfig();
+    config.onErrored(reported::set);
+    config.mapper(_ -> {
+      adapter.get().close();
+      throw new IllegalStateException("nothing left to write to");
+    });
+    StoredEvent stored = new StoredEvent("test.event", "{\"msg\":\"hello\"}", Map.of());
+    when(source.isActive()).thenReturn(true);
+    when(source.next(any(Duration.class)))
+        .thenReturn(
+            new NextResult.Value<>(new JournalEntry<>("id-1", "test-key", stored, Instant.now())));
+    adapter.set(newAdapter(config));
+
+    adapter.get().begin();
+
+    verify(emitter, timeout(2000)).complete();
+    assertThat(reported.get()).isNull();
   }
 
   @Test

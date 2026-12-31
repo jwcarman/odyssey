@@ -16,10 +16,17 @@
 package org.jwcarman.odyssey.engine;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
 import java.time.Duration;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.jwcarman.odyssey.core.SseEventMapper;
 
 class DefaultSubscriberConfigTest {
@@ -127,5 +134,42 @@ class DefaultSubscriberConfigTest {
 
     assertThat(config.onSubscribe(action)).isSameAs(config);
     assertThat(config.onSubscribe()).isSameAs(action);
+  }
+
+  @Nested
+  @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
+  class When_a_setting_is_not_valid {
+
+    private final DefaultSubscriberConfig<String> config =
+        new DefaultSubscriberConfig<>(newMapper());
+
+    @ParameterizedTest
+    @ValueSource(strings = {"PT0S", "PT-1S"})
+    void rejects_a_keep_alive_that_is_not_positive(Duration interval) {
+      assertThatThrownBy(() -> config.keepAliveInterval(interval))
+          .isExactlyInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("must be positive");
+    }
+
+    @Test
+    void rejects_a_negative_timeout() {
+      Duration negative = Duration.ofMillis(-1);
+      assertThatThrownBy(() -> config.timeout(negative))
+          .isExactlyInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("must not be negative");
+    }
+
+    @Test
+    void rejects_null() {
+      assertThatNullPointerException().isThrownBy(() -> config.timeout(null));
+      assertThatNullPointerException().isThrownBy(() -> config.keepAliveInterval(null));
+      assertThatNullPointerException().isThrownBy(() -> config.mapper(null));
+      assertThatNullPointerException().isThrownBy(() -> config.onCompleted(null));
+      assertThatNullPointerException().isThrownBy(() -> config.onExpired(null));
+      assertThatNullPointerException().isThrownBy(() -> config.onDeleted(null));
+      assertThatNullPointerException().isThrownBy(() -> config.onErrored(null));
+      assertThatNullPointerException().isThrownBy(() -> config.onCancelled(null));
+      assertThatNullPointerException().isThrownBy(() -> config.onSubscribe(null));
+    }
   }
 }

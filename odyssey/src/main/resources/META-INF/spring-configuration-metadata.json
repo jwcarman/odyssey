@@ -43,7 +43,7 @@
     {
       "name": "odyssey.sse.keep-alive",
       "type": "java.time.Duration",
-      "description": "How long a subscriber waits for an event before Odyssey sends it a keep-alive comment.",
+      "description": "How long a subscriber waits for an event before Odyssey sends it a keep-alive comment. Must be longer than zero.",
       "sourceType": "org.jwcarman.odyssey.autoconfigure.SseProperties",
       "defaultValue": "30s"
     },

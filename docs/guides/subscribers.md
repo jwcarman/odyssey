@@ -18,11 +18,12 @@ SseEmitter emitter =
 
 ## Timeout and keep-alive
 
-`timeout` is the `SseEmitter` timeout. Zero, the default, means none.
+`timeout` is the `SseEmitter` timeout. Zero, the default, means none. It cannot be negative.
 
 When no event arrives for `keepAliveInterval`, Odyssey sends a comment, which clients ignore. It
 keeps proxies from closing a quiet connection, and it is how Odyssey notices that a client has gone.
-Keep it shorter than your proxy's idle timeout. The default is 30 seconds.
+Keep it shorter than your proxy's idle timeout. The default is 30 seconds. It must be longer than
+zero: keep-alives cannot be turned off.
 
 Both defaults are [configuration properties](../reference/configuration.md).
 
@@ -90,14 +91,21 @@ resume from.
 | `Completed` | the stream was completed and every event delivered | `onCompleted` |
 | `Expired` | the stream's time ran out | `onExpired` |
 | `Deleted` | the stream was deleted | `onDeleted` |
-| `Errored` | the backend failed | `onErrored` |
+| `Errored` | the backend failed, an event could not be read, or your mapper threw | `onErrored` |
 | `Cancelled` | this instance is shutting down; the stream lives on | `onCancelled` |
 
 The callbacks are for logging and metrics. They run after the closing event, if there is one, and
-before the connection closes. A client that simply goes away reaches none of these states.
+before the connection closes. An exception from a callback is logged and changes nothing. A client
+that simply goes away, or a timeout, reaches none of these states.
 
-If the backend fails and your mapper sends no frame for `Errored`, Odyssey closes the connection
-with `completeWithError`, so Spring MVC's own error handling sees it.
+If your mapper sends no frame for `Errored`, Odyssey closes the connection with
+`completeWithError`, so Spring MVC's own error handling sees it.
+
+!!! warning "An event that cannot be read stops every reconnect too"
+
+    A browser reconnects after an error and resumes from the last event it received, so it meets the
+    same unreadable event again. If the shape of your payload can change while streams are open, send
+    a closing event for `Errored` and have the client stop when it gets one.
 
 There is no application-wide customizer. Set the common defaults as properties, and put anything
 else you repeat in a method of your own.
