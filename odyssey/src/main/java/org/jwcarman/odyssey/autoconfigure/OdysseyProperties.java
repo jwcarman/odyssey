@@ -26,14 +26,14 @@ import org.springframework.boot.context.properties.NestedConfigurationProperty;
  * <p>Two nested groups:
  *
  * <ul>
- *   <li>{@code odyssey.default-ttl.*} -- the default {@link TtlPolicy} applied when a call to
- *       {@link Odyssey#stream(String, Class)} creates a new stream. Applications that want
- *       different TTL policies per stream should define {@link TtlPolicy} constants in their own
- *       code and pass them via {@link Odyssey#stream(String, Class, TtlPolicy)}.
+ *   <li>{@code odyssey.default-ttl.*} -- the {@link TtlPolicy} of handles opened with {@link
+ *       Odyssey#stream(String, Class)}. Applications that want different TTL policies per stream
+ *       should define {@link TtlPolicy} constants in their own code and pass them via {@link
+ *       Odyssey#stream(String, Class, TtlPolicy)}.
  *   <li>{@code odyssey.sse.*} -- SSE-specific settings ({@code timeout}, {@code keep-alive}).
  * </ul>
  *
- * @param defaultTtl the default TTL policy applied when {@code stream(...)} creates a new stream
+ * @param defaultTtl the TTL policy of handles opened without one
  * @param sse SSE-specific settings (emitter timeout and keep-alive interval)
  */
 @ConfigurationProperties(prefix = "odyssey")
