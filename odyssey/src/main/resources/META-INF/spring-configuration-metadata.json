@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "name": "odyssey",
+      "type": "org.jwcarman.odyssey.autoconfigure.OdysseyProperties",
+      "sourceType": "org.jwcarman.odyssey.autoconfigure.OdysseyProperties"
+    },
+    {
+      "name": "odyssey.default-ttl",
+      "type": "org.jwcarman.odyssey.core.TtlPolicy",
+      "sourceType": "org.jwcarman.odyssey.autoconfigure.OdysseyProperties",
+      "sourceMethod": "defaultTtl()"
+    },
+    {
+      "name": "odyssey.sse",
+      "type": "org.jwcarman.odyssey.autoconfigure.SseProperties",
+      "sourceType": "org.jwcarman.odyssey.autoconfigure.OdysseyProperties",
+      "sourceMethod": "sse()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "odyssey.default-ttl.entry-ttl",
+      "type": "java.time.Duration",
+      "description": "How long each published event stays readable, for streams opened without a TtlPolicy.",
+      "sourceType": "org.jwcarman.odyssey.core.TtlPolicy",
+      "defaultValue": "1h"
+    },
+    {
+      "name": "odyssey.default-ttl.inactivity-ttl",
+      "type": "java.time.Duration",
+      "description": "How long a stream lives without a publish before it expires, for streams opened without a TtlPolicy.",
+      "sourceType": "org.jwcarman.odyssey.core.TtlPolicy",
+      "defaultValue": "1h"
+    },
+    {
+      "name": "odyssey.default-ttl.retention-ttl",
+      "type": "java.time.Duration",
+      "description": "How long a stream stays readable after complete(), for streams opened without a TtlPolicy.",
+      "sourceType": "org.jwcarman.odyssey.core.TtlPolicy",
+      "defaultValue": "5m"
+    },
+    {
+      "name": "odyssey.sse.keep-alive",
+      "type": "java.time.Duration",
+      "description": "How long a subscriber waits for an event before Odyssey sends it a keep-alive comment.",
+      "sourceType": "org.jwcarman.odyssey.autoconfigure.SseProperties",
+      "defaultValue": "30s"
+    },
+    {
+      "name": "odyssey.sse.timeout",
+      "type": "java.time.Duration",
+      "description": "SseEmitter timeout. Zero means no timeout.",
+      "sourceType": "org.jwcarman.odyssey.autoconfigure.SseProperties",
+      "defaultValue": "0"
+    }
+  ],
+  "hints": []
+}
