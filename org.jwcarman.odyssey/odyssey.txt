@@ -22,18 +22,18 @@ classPath:
 - {name: org.jwcarman.odyssey.core.DeliveredEventTest$1Payload, hash: 1020560923, hierarchicalHash: 13aecd785}
 - {name: org.jwcarman.odyssey.core.Odyssey, hash: 21813481, hierarchicalHash: 14cd8e9}
 - {name: org.jwcarman.odyssey.core.OdysseyStream, hash: 4154334765, hierarchicalHash: f79e1e2d}
-- {name: org.jwcarman.odyssey.core.SseEventMapper, hash: 2420877408, hierarchicalHash: 904ba860}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState, hash: 2604522595, hierarchicalHash: 12b8984c3}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Cancelled, hash: 3219954865,
-  hierarchicalHash: 15b2a7914}
+- {name: org.jwcarman.odyssey.core.SseEventMapper, hash: 2629675119, hierarchicalHash: 9cbda86f}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState, hash: 2604522595, hierarchicalHash: 137fb84d2}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Cancelled, hash: 3384515773,
+  hierarchicalHash: 164f97920}
 - {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Completed, hash: 3704134945,
   hierarchicalHash: '178067984'}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Deleted, hash: 2586482633,
-  hierarchicalHash: 13568742c}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Errored, hash: 1932966414,
-  hierarchicalHash: '10e749671'}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Expired, hash: 669816921,
-  hierarchicalHash: c32a74bc}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Deleted, hash: 2751043541,
+  hierarchicalHash: 13f377438}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Errored, hash: 2175777309,
+  hierarchicalHash: 11ced9680}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Expired, hash: 834377829,
+  hierarchicalHash: ccf974c8}
 - {name: org.jwcarman.odyssey.core.SseEventMapperTest, hash: 1966761297, hierarchicalHash: 753a6551}
 - {name: org.jwcarman.odyssey.core.SseEventMapperTest$1, hash: 260835777, hierarchicalHash: 84c66f12}
 - {name: org.jwcarman.odyssey.core.SseEventMapperTest$TestPayload, hash: 3153234845,
@@ -41,7 +41,7 @@ classPath:
 - {name: org.jwcarman.odyssey.core.SubscriberConfig, hash: 3078083983, hierarchicalHash: b777d58f}
 - {name: org.jwcarman.odyssey.core.SubscriberConfig$SubscribeHook, hash: 71340946, hierarchicalHash: bbb86921}
 - {name: org.jwcarman.odyssey.core.SubscriberCustomizer, hash: 1825143818, hierarchicalHash: 6cc97c0a}
-- {name: org.jwcarman.odyssey.core.TtlPolicy, hash: 262653892, hierarchicalHash: fa7c7c4}
+- {name: org.jwcarman.odyssey.core.TtlPolicy, hash: 1628424182, hierarchicalHash: 610fc7f6}
 - {name: org.jwcarman.odyssey.core.TtlPolicyTest, hash: 1999828590, hierarchicalHash: 7732f66e}
 - {name: org.jwcarman.odyssey.core.package-info, hash: 3188859698, hierarchicalHash: be122332}
 - {name: org.jwcarman.odyssey.engine.DefaultOdyssey, hash: 3249452021, hierarchicalHash: c1aeb3f5}
@@ -613,7 +613,7 @@ files:
   classes:
   - name: org.jwcarman.odyssey.core.SseEventMapper
     mutants:
-    - line: 108
+    - line: 111
       method: defaultMapper
       methodDesc: (Ltools/jackson/databind/ObjectMapper;)Lorg/jwcarman/odyssey/core/SseEventMapper;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -624,7 +624,7 @@ files:
       coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
         org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
         org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
-    - line: 111
+    - line: 114
       method: lambda$defaultMapper$0
       methodDesc: (Ltools/jackson/databind/ObjectMapper;Lorg/jwcarman/odyssey/core/DeliveredEvent;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -632,7 +632,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
         org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
-    - line: 111
+    - line: 114
       method: lambda$defaultMapper$0
       methodDesc: (Ltools/jackson/databind/ObjectMapper;Lorg/jwcarman/odyssey/core/DeliveredEvent;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -642,7 +642,7 @@ files:
       killingTestClass: org.jwcarman.odyssey.core.SseEventMapperTest
       coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
         org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
-    - line: 114
+    - line: 117
       method: lambda$defaultMapper$0
       methodDesc: (Ltools/jackson/databind/ObjectMapper;Lorg/jwcarman/odyssey/core/DeliveredEvent;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1279,7 +1279,7 @@ files:
   classes:
   - name: org.jwcarman.odyssey.core.TtlPolicy
     mutants:
-    - line: 66
+    - line: 71
       method: withInactivityTtl
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/TtlPolicy;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1288,7 +1288,7 @@ files:
       killingTest: org.jwcarman.odyssey.core.TtlPolicyTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.TtlPolicyTest]/[method:withInactivityTtlReplacesOnlyInactivity()]
       killingTestClass: org.jwcarman.odyssey.core.TtlPolicyTest
       coveringTestClasses: [org.jwcarman.odyssey.core.TtlPolicyTest]
-    - line: 76
+    - line: 81
       method: withEntryTtl
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/TtlPolicy;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1297,7 +1297,7 @@ files:
       killingTest: org.jwcarman.odyssey.core.TtlPolicyTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.TtlPolicyTest]/[method:withEntryTtlReplacesOnlyEntry()]
       killingTestClass: org.jwcarman.odyssey.core.TtlPolicyTest
       coveringTestClasses: [org.jwcarman.odyssey.core.TtlPolicyTest]
-    - line: 87
+    - line: 92
       method: withRetentionTtl
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/TtlPolicy;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
