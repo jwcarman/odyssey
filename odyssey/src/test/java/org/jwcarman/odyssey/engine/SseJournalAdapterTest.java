@@ -157,11 +157,10 @@ class SseJournalAdapterTest {
     CountDownLatch latch = new CountDownLatch(1);
     AtomicReference<Throwable> captured = new AtomicReference<>();
     DefaultSubscriberConfig<TestData> config = defaultConfig();
-    config.onErrored(
-        t -> {
-          captured.set(t);
-          latch.countDown();
-        });
+    config.onErrored(t -> {
+      captured.set(t);
+      latch.countDown();
+    });
 
     RuntimeException cause = new RuntimeException("backend failure");
     when(source.isActive()).thenReturn(true);
@@ -464,10 +463,9 @@ class SseJournalAdapterTest {
           }
         };
     DefaultSubscriberConfig<TestData> config = new DefaultSubscriberConfig<>(mapper);
-    config.onExpired(
-        () -> {
-          throw new RuntimeException("callback explodes");
-        });
+    config.onExpired(() -> {
+      throw new RuntimeException("callback explodes");
+    });
 
     SseJournalAdapter.launch(
         () -> {
