@@ -46,6 +46,11 @@ All notable changes to this project will be documented in this file.
   - On `substrate-postgresql`, follow substrate 0.12.0's upgrade notes: the schema now
     comes from a Liquibase changelog, so your application needs
     `spring-boot-starter-liquibase`, and the `auto-create-schema` properties are gone.
+  - On `substrate-rabbitmq`, add another backend module, such as `substrate-redis` or
+    `substrate-postgresql`: RabbitMQ no longer stores events, only carries notifications.
+    **Without another backend, events are kept in memory on each instance**, and only a
+    warning in the log says so. Remove the `substrate.rabbitmq.journal.*` properties, or the
+    application does not start. Events already in RabbitMQ are not moved.
   - If you also use codec or substrate directly, see their changelogs for the changes to
     `TypeRef`, the `CodecFactory` beans and substrate's callback `subscribe` methods.
 

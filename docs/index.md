@@ -35,8 +35,8 @@ SseEmitter stream(
 
 - **Your own types.** Publish and subscribe with a record or class of yours; Jackson does the rest.
 - **No reactive types.** Each subscriber has a virtual thread and a plain `SseEmitter`.
-- **The storage you already run.** Redis, PostgreSQL, Hazelcast, NATS, Cassandra, MongoDB, DynamoDB
-  or RabbitMQ, through [Substrate](https://github.com/jwcarman/substrate).
+- **The storage you already run.** Redis, PostgreSQL, Hazelcast, NATS, Cassandra, MongoDB or
+  DynamoDB, through [Substrate](https://github.com/jwcarman/substrate).
 
 Odyssey needs Java 25 and Spring Boot 4, on Spring MVC.
 

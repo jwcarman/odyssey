@@ -52,7 +52,7 @@ Odyssey hands the policy to Substrate, and the backend applies as much of it as 
 | MongoDB, Cassandra | not enforced | per event | forgets that the stream was completed |
 | DynamoDB | not enforced | stored, not enforced | stored, not enforced |
 | Hazelcast | not enforced | ignored: the ring buffer's own limits apply | forgets that the stream was completed |
-| NATS, RabbitMQ | not enforced | ignored: the stream's own age and size limits apply | ignored |
+| NATS | not enforced | ignored: the stream's own age and size limits apply | ignored |
 
 On every backend except PostgreSQL and in-memory, this also means:
 

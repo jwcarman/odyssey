@@ -62,7 +62,7 @@ That runs in memory, on one instance. For more, add a
 </dependency>
 ```
 
-PostgreSQL, Hazelcast, NATS, Cassandra, MongoDB, DynamoDB and RabbitMQ work the same way; see
+PostgreSQL, Hazelcast, NATS, Cassandra, MongoDB and DynamoDB work the same way; see
 [Clustering](https://jwcarman.org/odyssey/guides/clustering/).
 
 Then open a stream by name, publish to it, and return it from a controller:
