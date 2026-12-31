@@ -41,7 +41,7 @@ classPath:
 - {name: org.jwcarman.odyssey.core.SubscriberConfig, hash: 3078083983, hierarchicalHash: b777d58f}
 - {name: org.jwcarman.odyssey.core.SubscriberConfig$SubscribeHook, hash: 71340946, hierarchicalHash: bbb86921}
 - {name: org.jwcarman.odyssey.core.SubscriberCustomizer, hash: 1825143818, hierarchicalHash: 6cc97c0a}
-- {name: org.jwcarman.odyssey.core.TtlPolicy, hash: 3464021916, hierarchicalHash: ce78c79c}
+- {name: org.jwcarman.odyssey.core.TtlPolicy, hash: 262653892, hierarchicalHash: fa7c7c4}
 - {name: org.jwcarman.odyssey.core.TtlPolicyTest, hash: 1999828590, hierarchicalHash: 7732f66e}
 - {name: org.jwcarman.odyssey.core.package-info, hash: 3188859698, hierarchicalHash: be122332}
 - {name: org.jwcarman.odyssey.engine.DefaultOdyssey, hash: 3249452021, hierarchicalHash: c1aeb3f5}
@@ -997,7 +997,7 @@ files:
   classes:
   - name: org.jwcarman.odyssey.core.TtlPolicy
     mutants:
-    - line: 62
+    - line: 66
       method: withInactivityTtl
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/TtlPolicy;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1006,7 +1006,7 @@ files:
       killingTest: org.jwcarman.odyssey.core.TtlPolicyTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.TtlPolicyTest]/[method:withInactivityTtlReplacesOnlyInactivity()]
       killingTestClass: org.jwcarman.odyssey.core.TtlPolicyTest
       coveringTestClasses: [org.jwcarman.odyssey.core.TtlPolicyTest]
-    - line: 72
+    - line: 76
       method: withEntryTtl
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/TtlPolicy;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1015,7 +1015,7 @@ files:
       killingTest: org.jwcarman.odyssey.core.TtlPolicyTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.TtlPolicyTest]/[method:withEntryTtlReplacesOnlyEntry()]
       killingTestClass: org.jwcarman.odyssey.core.TtlPolicyTest
       coveringTestClasses: [org.jwcarman.odyssey.core.TtlPolicyTest]
-    - line: 83
+    - line: 87
       method: withRetentionTtl
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/TtlPolicy;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
