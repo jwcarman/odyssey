@@ -37,3 +37,13 @@ jobs:
       id-token: write
     with:
       java-versions: '["25"]'
+
+  # Publishes X.Y.Z-SNAPSHOT to Maven Central's snapshot repository on a push to main, so the
+  # projects that build on Odyssey can test against it before a release.
+  snapshot:
+    needs: build
+    if: needs.build.outputs.docs-only != 'true'
+    uses: jwcarman/.github/.github/workflows/maven-snapshot.yml@c7c912a04f888c27ddae704b5b62bc210ffb6d84 # 1.6.0
+    permissions:
+      contents: read
+    secrets: inherit
