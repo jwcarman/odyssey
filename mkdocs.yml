@@ -1,0 +1,123 @@
+#
+# Copyright © 2026 James Carman
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+site_name: odyssey
+site_description: Resumable Server-Sent Events for Spring Boot. Any instance can publish, any instance can serve the stream, and a client that drops off picks up where it left.
+site_url: https://jwcarman.org/odyssey/
+repo_url: https://github.com/jwcarman/odyssey
+repo_name: jwcarman/odyssey
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+
+validation:
+  anchors: warn
+  links:
+    absolute_links: warn
+
+exclude_docs: |
+  /plans/
+  /requirements.*
+  overrides/
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  logo: assets/logo/galley-small-dark.svg
+  favicon: assets/logo/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+# Declaring plugins replaces MkDocs' default list, so search is named here too.
+plugins:
+  - search
+  # https://llmstxt.org: an index of the docs for coding agents at /llms.txt, every page in
+  # one file at /llms-full.txt, and a Markdown copy of each page beside its HTML.
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        Odyssey is a library for Java 25 and Spring Boot 4 that gives an application clustered,
+        persistent, resumable Server-Sent Events. Inject `Odyssey`, open a typed
+        `OdysseyStream<T>` by name, and publish, subscribe, resume or replay on it; the subscribe
+        methods return a Spring MVC `SseEmitter`. Events are stored through Substrate, in Redis,
+        PostgreSQL and other backends. Maven coordinates: `org.jwcarman.odyssey:odyssey`, with
+        `org.jwcarman.codec:codec-autoconfigure` and one Substrate backend module beside it.
+        Odyssey is pre-1.0: a new minor version may change the API.
+      sections:
+        Start here:
+          - index.md: what Odyssey is and when to use it
+          - guides/getting-started.md: dependencies, the first stream, publishing, subscribing and resuming
+        Guides:
+          - guides/streams.md: the OdysseyStream handle, names, types, and where a subscriber starts
+          - guides/lifetimes.md: the three TTLs, whose policy applies, and what happens when a stream ends
+          - guides/subscribers.md: timeouts, keep-alives, custom SSE frames, closing events and callbacks
+          - guides/clustering.md: choosing a backend and running more than one instance
+          - guides/testing.md: testing an SSE endpoint with the in-memory backend
+          - guides/native-images.md: GraalVM native images
+        Reference:
+          - reference/configuration.md: every configuration property and its default
+
+extra_css:
+  - stylesheets/jwcarman.css
+  - stylesheets/odyssey.css
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Getting Started: guides/getting-started.md
+      - Streams: guides/streams.md
+      - Lifetimes: guides/lifetimes.md
+      - Subscribers: guides/subscribers.md
+      - Clustering: guides/clustering.md
+      - Testing: guides/testing.md
+      - Native Images: guides/native-images.md
+  - Reference:
+      - Configuration: reference/configuration.md
+  - API: https://jwcarman.org/odyssey/api/latest/

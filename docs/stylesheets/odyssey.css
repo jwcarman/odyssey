@@ -1,0 +1,6 @@
+/* Odyssey's own styles, beside the shared theme in jwcarman.css. */
+
+.md-typeset .jw-hero__logo {
+  margin: 0 0 0.25rem;
+  line-height: 0;
+}

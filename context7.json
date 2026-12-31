@@ -9,10 +9,13 @@
   ],
   "excludeFolders": [
     "docs/plans",
+    "docs/stylesheets",
+    "docs/assets",
+    "docs/overrides",
     "specs"
   ],
   "rules": [
-    "Add org.jwcarman.odyssey:odyssey plus exactly one Substrate backend module (such as org.jwcarman.substrate:substrate-redis); it auto-configures the JournalFactory Odyssey uses.",
+    "Add org.jwcarman.odyssey:odyssey, org.jwcarman.codec:codec-autoconfigure and one Substrate backend module (such as org.jwcarman.substrate:substrate-redis). Without codec-autoconfigure the application fails to start with a missing JournalFactory bean.",
     "Odyssey uses virtual threads and no reactive types: do not wrap its streams in Reactor or WebFlux types.",
     "Check https://github.com/jwcarman/odyssey/blob/main/CHANGELOG.md against the Odyssey version in use: entries under Unreleased are not in any release yet."
   ]

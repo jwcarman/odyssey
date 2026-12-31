@@ -6,10 +6,12 @@
 </h1>
 
 [![CI](https://github.com/jwcarman/odyssey/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/odyssey/actions/workflows/maven.yml)
-[![CodeQL](https://github.com/jwcarman/odyssey/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/jwcarman/odyssey/actions/workflows/github-code-scanning/codeql)
+[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.odyssey/odyssey)](https://central.sonatype.com/namespace/org.jwcarman.odyssey)
+[![Javadoc](https://img.shields.io/badge/javadoc-API-blue)](https://jwcarman.org/odyssey/api/latest/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/odyssey/main/pom.xml&query=//*[local-name()='maven.compiler.release']/text()&label=Java&color=orange)](https://openjdk.org/)
-[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.odyssey/odyssey)](https://central.sonatype.com/artifact/org.jwcarman.odyssey/odyssey)
+[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/odyssey/main/pom.xml&query=//*[local-name()='java.release']/text()&label=Java&color=orange)](https://github.com/jwcarman/odyssey/blob/main/pom.xml)
+[![CodeQL](https://github.com/jwcarman/odyssey/actions/workflows/codeql.yml/badge.svg)](https://github.com/jwcarman/odyssey/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jwcarman/odyssey/badge)](https://scorecard.dev/viewer/?uri=github.com/jwcarman/odyssey)
 
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_odyssey&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_odyssey)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_odyssey&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_odyssey)
@@ -17,40 +19,21 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_odyssey&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_odyssey)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_odyssey&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_odyssey)
 
-Clustered, persistent, resumable Server-Sent Events for Spring Boot. Odyssey bridges the
-gap between raw `SseEmitter` and production-ready SSE infrastructure that survives node
-failures, client reconnects, and horizontal scaling.
+Clustered, persistent, resumable Server-Sent Events for Spring Boot. Odyssey stores each event
+before it is delivered, so any instance can publish, any instance can serve the stream, and a
+client that reconnects continues after the last event it saw.
 
-## What's in a Name?
+**[Read the documentation](https://jwcarman.org/odyssey/)**
+
+## What's in a name?
 
 The name **Odyssey** is a nod to **SSE** (**S**erver-**S**ent **E**vents) hidden inside
-"Ody**SSE**y" -- a long journey of events, reliably delivered.
+"Ody**SSE**y": a long journey of events, reliably delivered.
 
-## Requirements
+## Quick start
 
-- Java 25+
-- Spring Boot 4.x
+You need Java 25 and Spring Boot 4, with Spring MVC.
 
-## Features
-
-- Zero reactive types -- virtual threads throughout
-- Typed domain events -- work with your own `T`, not framework types
-- Single `OdysseyStream<T>` handle for publish, subscribe, resume, replay, complete, delete
-- Broker-style semantics: streams are implicitly created on first reference
-- Rich terminal-state signaling (completed, expired, deleted, errored)
-- Automatic reconnect with replay (`resume`, `replay`)
-- Pluggable storage and notification backends via Substrate
-- In-memory fallback for testing and single-node deployments
-
-## Quick Start
-
-### 1. Add the dependencies
-
-Two dependencies: `odyssey` itself, plus one of [Substrate](https://github.com/jwcarman/substrate)'s
-platform modules for the backend you want. Each Substrate module auto-configures a
-`JournalFactory` bean, which Odyssey picks up automatically.
-
-**Redis** (most common):
 ```xml
 <dependency>
     <groupId>org.jwcarman.odyssey</groupId>
@@ -58,274 +41,82 @@ platform modules for the backend you want. Each Substrate module auto-configures
     <version>0.11.0</version>
 </dependency>
 <dependency>
-    <groupId>org.jwcarman.substrate</groupId>
-    <artifactId>substrate-redis</artifactId>
+    <groupId>org.jwcarman.codec</groupId>
+    <artifactId>codec-autoconfigure</artifactId>
     <version>0.10.0</version>
 </dependency>
 ```
 
-Swap `substrate-redis` for whichever backend you want:
+That runs in memory, on one instance. For more, add a
+[Substrate](https://github.com/jwcarman/substrate) backend, such as Redis:
 
-| Backend | Substrate artifact |
-|---------|--------------------|
-| Redis | `substrate-redis` |
-| PostgreSQL | `substrate-postgresql` |
-| Hazelcast | `substrate-hazelcast` |
-| NATS | `substrate-nats` |
-| Cassandra | `substrate-cassandra` |
-| MongoDB | `substrate-mongodb` |
-| DynamoDB | `substrate-dynamodb` |
-| RabbitMQ | `substrate-rabbitmq` |
+```xml
+<dependency>
+    <groupId>org.jwcarman.substrate</groupId>
+    <artifactId>substrate-redis</artifactId>
+    <version>0.10.0</version>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+```
 
-See the [Substrate documentation](https://github.com/jwcarman/substrate) for per-backend
-configuration properties (host, credentials, etc.) and for instructions on disabling
-individual Substrate primitives you don't need.
+PostgreSQL, Hazelcast, NATS, Cassandra, MongoDB, DynamoDB and RabbitMQ work the same way; see
+[Clustering](https://jwcarman.org/odyssey/guides/clustering/).
 
-### 2. Use it
+Then open a stream by name, publish to it, and return it from a controller:
 
 ```java
+import org.jwcarman.odyssey.core.Odyssey;
+import org.jwcarman.odyssey.core.OdysseyStream;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
 @RestController
-public class OrderStreamController {
+@RequestMapping("/orders")
+class OrderController {
 
-    private final OdysseyStream<OrderEvent> orders;
+  private final Odyssey odyssey;
 
-    public OrderStreamController(Odyssey odyssey) {
-        // Long-lived handle: one per app lifetime, not one per request.
-        this.orders = odyssey.stream("orders", OrderEvent.class);
-    }
+  OrderController(Odyssey odyssey) {
+    this.odyssey = odyssey;
+  }
 
-    @PostMapping("/orders")
-    public OrderResponse createOrder(@RequestBody CreateOrder cmd) {
-        Order order = orderService.create(cmd);
-        orders.publish("order.created", OrderEvent.created(order));
-        return OrderResponse.from(order);
-    }
+  private OdysseyStream<OrderEvent> orders() {
+    return odyssey.stream("orders", OrderEvent.class);
+  }
 
-    @GetMapping("/streams/orders")
-    public SseEmitter streamOrders(
-            @RequestHeader(value = "Last-Event-ID", required = false) String lastEventId) {
-        return lastEventId != null
-            ? orders.resume(lastEventId, cfg -> cfg.timeout(Duration.ofMinutes(30)))
-            : orders.subscribe(cfg -> cfg.timeout(Duration.ofMinutes(30)));
-    }
+  @PostMapping
+  String publish(@RequestBody OrderEvent event) {
+    return orders().publish("order", event);
+  }
+
+  @GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+  SseEmitter stream(
+      @RequestHeader(name = "Last-Event-ID", required = false) String lastEventId) {
+    return lastEventId == null ? orders().subscribe() : orders().resume(lastEventId);
+  }
 }
 ```
 
-That's it. No boilerplate, no thread management, no Redis commands. Odyssey handles
-subscriber coordination, keep-alive heartbeats, reconnect replay, and cleanup.
+That is all: Odyssey creates the stream, writes to each subscriber on a virtual thread, sends
+keep-alives, and cleans up when a client leaves.
 
-## The `OdysseyStream<T>` handle
+## Learn more
 
-`Odyssey.stream(name, type, ttl)` returns a typed handle that carries the stream's name,
-element type, and TTL policy. Every operation on the stream is a method on the handle:
-
-```java
-OdysseyStream<OrderEvent> s = odyssey.stream("orders", OrderEvent.class, BROADCAST);
-
-// Publish
-String id = s.publish("order.shipped", new OrderEvent(orderId, "shipped"));
-s.publish(new OrderEvent(orderId, "shipped"));      // no event type (useful for MCP)
-
-// Subscribe -- three starting positions, encoded in the method name
-SseEmitter tail   = s.subscribe();
-SseEmitter after  = s.resume(lastEventId);
-SseEmitter replay = s.replay(10);
-
-// Finalize
-s.complete();   // no more appends; entries readable for retentionTtl
-s.delete();     // entries gone immediately; subscribers receive Deleted terminal state
-
-String name = s.name();   // round-trips back to the same handle
-```
-
-Streams are **get-or-create**. The first caller for a given name in the backend creates
-the stream with the supplied TTL; later callers (this process or any other) silently
-adopt the existing stream and their TTL argument is ignored. This matches Kafka,
-ActiveMQ, and NATS JetStream conventions: producers and consumers don't configure
-retention on every operation.
-
-Type is caller-asserted -- Odyssey doesn't persist or enforce type identity. Passing a
-different `Class<T>` for the same name produces deserialization errors at publish or
-subscribe time, not declaration-time errors.
-
-Handles are not cached by Odyssey. Each `stream(...)` call returns a fresh handle;
-callers that want to reuse one (typical for long-lived streams in a `@Component`) should
-hold onto it themselves.
-
-## TTL Policies
-
-Odyssey is deliberately unopinionated about stream lifetimes. There is one default
-`TtlPolicy` configured via `odyssey.default-ttl.*` and used when `stream(name, type)` is
-called without an explicit policy. If you want "ephemeral / channel / broadcast"
-tiering, define your own `TtlPolicy` constants in your app and pass the one you want to
-`stream(...)`:
-
-```java
-public final class TtlPolicies {
-    public static final TtlPolicy EPHEMERAL =
-        new TtlPolicy(Duration.ofMinutes(5), Duration.ofMinutes(5), Duration.ofMinutes(5));
-    public static final TtlPolicy CHANNEL =
-        new TtlPolicy(Duration.ofHours(1), Duration.ofHours(1), Duration.ofHours(1));
-    public static final TtlPolicy BROADCAST =
-        new TtlPolicy(Duration.ofHours(24), Duration.ofHours(24), Duration.ofHours(24));
-}
-
-// Long-lived broadcast
-var announcements = odyssey.stream("announcements", Announcement.class, BROADCAST);
-
-// Per-request ephemeral
-var progress = odyssey.stream(UUID.randomUUID().toString(), TaskProgress.class, EPHEMERAL);
-```
-
-Each `TtlPolicy` has three fields: `inactivityTtl` (journal auto-expires if no appends for
-this long), `entryTtl` (per-entry TTL applied on every `publish`), and `retentionTtl`
-(how long the journal stays readable after `complete()` is called). They don't have to
-match -- a broadcast stream might want short `entryTtl` but long `retentionTtl` so
-late-joining subscribers can still see recent history after `complete()`.
-
-Remember that TTL is **fixed at the first `stream(...)` call for a given name in the
-backend**. Later calls with a different TTL silently adopt the existing policy.
-
-### The idiomatic wrapper: a `Streams` factory
-
-Most apps shouldn't sprinkle `odyssey.stream(...)` calls and raw TTL constants across
-controllers. Centralize the name conventions and TTL tiers in one typed factory:
-
-```java
-@Component
-public class Streams {
-    private final Odyssey odyssey;
-
-    public Streams(Odyssey odyssey) { this.odyssey = odyssey; }
-
-    public OdysseyStream<Announcement> announcements() {
-        return odyssey.stream("announcements", Announcement.class, TtlPolicies.BROADCAST);
-    }
-    public OdysseyStream<Notification> userChannel(String userId) {
-        return odyssey.stream("user:" + userId, Notification.class, TtlPolicies.CHANNEL);
-    }
-    public OdysseyStream<TaskProgress> taskProgress(String taskId) {
-        return odyssey.stream(taskId, TaskProgress.class, TtlPolicies.EPHEMERAL);
-    }
-}
-```
-
-Controllers inject `Streams` and never touch names, types, or TTL directly:
-
-```java
-var id = streams.announcements().publish("message", new Announcement("hi"));
-SseEmitter e = streams.userChannel(userId).subscribe();
-```
-
-## Subscriber customizers
-
-Per-call configuration for subscribers lives on `SubscriberCustomizer<T>` lambdas passed
-as the second argument to `subscribe` / `resume` / `replay`:
-
-```java
-SseEmitter e = orders.subscribe(cfg -> {
-    cfg.timeout(Duration.ofMinutes(30));
-    cfg.keepAliveInterval(Duration.ofSeconds(15));
-    cfg.onCompleted(() -> metrics.count("stream.completed"));
-    cfg.onSubscribe(emitter ->
-        emitter.send(SseEmitter.event().name("hello").data(hostname)));
-});
-```
-
-`onSubscribe` runs once per subscription, right after the SSE connection opens and before
-any journal events flow -- useful for emitting a synthetic first event like an instance
-identifier for load-balanced deployments (see the [Example Application](#example-application)
-multi-host demo below).
-
-## Terminal State Handling
-
-Substrate's `NextResult` distinguishes four ways a subscription can terminate: `Completed`,
-`Expired`, `Deleted`, and `Errored(Throwable)`. Odyssey surfaces each to user code via
-`SseEventMapper.terminal(TerminalState)`, which defaults to emitting **no** terminal frame
-so vanilla SSE clients see a clean stream followed by a connection close.
-
-For `Errored`, if the mapper emits no in-band frame, Odyssey closes the emitter via
-`SseEmitter.completeWithError(cause)` so Spring MVC's error-handling pipeline fires. For
-the other terminal variants (or when the mapper does emit a frame), the emitter is closed
-normally via `complete()`.
-
-Users who want explicit terminal signaling override `terminal()` and return whatever frame
-they want -- there is no Odyssey-branded naming convention imposed on the wire:
-
-```java
-SseEventMapper<OrderEvent> mapper = new SseEventMapper<>() {
-    @Override
-    public SseEmitter.SseEventBuilder map(DeliveredEvent<OrderEvent> event) {
-        return SseEmitter.event().id(event.id()).name(event.eventType()).data(event.data());
-    }
-
-    @Override
-    public Optional<SseEmitter.SseEventBuilder> terminal(TerminalState state) {
-        return switch (state) {
-            case TerminalState.Completed() -> Optional.of(SseEmitter.event().name("done"));
-            case TerminalState.Expired() -> Optional.of(SseEmitter.event().name("expired"));
-            case TerminalState.Deleted() -> Optional.of(SseEmitter.event().name("deleted"));
-            case TerminalState.Errored(Throwable cause) ->
-                Optional.of(SseEmitter.event().name("failed").data(cause.getMessage()));
-        };
-    }
-};
-```
-
-Callers can also attach side-effect-only terminal callbacks via the subscriber config:
-
-```java
-orders.subscribe(cfg -> {
-    cfg.onCompleted(() -> metrics.count("stream.completed"));
-    cfg.onExpired(() -> metrics.count("stream.expired"));
-    cfg.onDeleted(() -> metrics.count("stream.deleted"));
-    cfg.onErrored(cause -> log.error("stream errored", cause));
-});
-```
-
-## Architecture
-
-Each subscriber gets one virtual writer thread that polls a
-[Substrate](https://github.com/jwcarman/substrate) `BlockingSubscription`:
-
-```
-[Substrate: Notifier -> Semaphore -> Reader Thread -> Queue] -> BlockingSubscription.next() -> [Odyssey Writer Thread] -> SseEmitter
-```
-
-- **Substrate** handles storage reads, notification listening, and cursor management
-  internally -- Odyssey doesn't manage reader threads, semaphores, or queues
-- **Writer thread** (Odyssey): polls `subscription.next(keepAliveInterval)`, sends events
-  to the `SseEmitter`, sends keep-alive comments on timeout, handles cleanup on
-  disconnect
-
-## Backend Support
-
-Odyssey only needs a Spring-managed `JournalFactory` bean on the classpath.
-[Substrate](https://github.com/jwcarman/substrate) auto-configures one per platform
-module; drop any of the following onto the classpath alongside `odyssey` and Odyssey
-picks it up automatically. See the table in the [Quick Start](#1-add-the-dependencies)
-section for available backends, or the [Substrate
-documentation](https://github.com/jwcarman/substrate) for per-backend configuration.
-
-## Configuration
-
-```yaml
-odyssey:
-  default-ttl:
-    inactivity-ttl: 1h   # journal auto-expires if no appends for this long
-    entry-ttl: 1h        # per-entry TTL applied on every publish
-    retention-ttl: 5m    # how long the journal stays readable after complete()
-
-  sse:
-    keep-alive: 30s      # heartbeat / disconnect detection interval
-    timeout: 0           # SseEmitter timeout (0 = no timeout)
-```
-
-These are just the defaults -- per-stream TTL tiering is the caller's job (see
-[TTL Policies](#ttl-policies) above).
-
-Backend-specific properties (storage, connection, etc.) are configured via
-[Substrate](https://github.com/jwcarman/substrate). See your backend's documentation.
+- [Getting Started](https://jwcarman.org/odyssey/guides/getting-started/)
+- [Streams](https://jwcarman.org/odyssey/guides/streams/): publish, subscribe, resume and replay
+- [Lifetimes](https://jwcarman.org/odyssey/guides/lifetimes/): how long events are kept, and how a stream ends
+- [Subscribers](https://jwcarman.org/odyssey/guides/subscribers/): timeouts, custom frames and closing events
+- [Testing](https://jwcarman.org/odyssey/guides/testing/)
+- [Configuration](https://jwcarman.org/odyssey/reference/configuration/)
 
 ## Example Application
 
@@ -343,6 +134,8 @@ Just run the app -- Spring Boot's `spring-boot-docker-compose` integration reads
 `spring.data.redis.*` to the running container:
 
 ```bash
+# Install odyssey itself, so the example can find it
+./mvnw install -DskipTests
 ./mvnw -pl odyssey-example spring-boot:run
 ```
 
@@ -356,6 +149,9 @@ instances. Traefik auto-discovers instances as they come up via Docker labels, s
 can scale up and down at will.
 
 ```bash
+# Install odyssey itself, so the example can find it
+./mvnw install -DskipTests
+
 # Build the app image (uses Spring Boot buildpacks — no Dockerfile)
 ./mvnw -pl odyssey-example spring-boot:build-image
 
@@ -406,38 +202,19 @@ manager via Spring's property layering -- don't commit it to source control.
 ## Building
 
 ```bash
-# Compile and run unit tests
-./mvnw test
-
-# Full build with coverage report (JaCoCo)
-./mvnw -Pci verify
-
-# Apply code formatting
-./mvnw spotless:apply
+./mvnw clean verify          # compile, format check and tests
+./mvnw -Pci clean verify     # what CI runs: adds coverage, license headers and dependency checks
+./mvnw spotless:apply        # fix formatting
 ```
 
-## Contributing
+See the [contributing guide](https://github.com/jwcarman/.github/blob/main/CONTRIBUTING.md) before
+you open a pull request.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Ensure `./mvnw verify` passes
-5. Ensure `./mvnw spotless:check` passes
-6. Submit a pull request
+## Acknowledgements
 
-### Code Style
-
-This project uses [Google Java Format](https://github.com/google/google-java-format)
-enforced by Spotless. Install the
-[IntelliJ plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format) for
-IDE integration.
-
-### Testing
-
-- Unit tests: `*Test.java` (run by Surefire). `odyssey` is at 100% line, branch,
-  method, and class coverage -- please keep it that way when adding new code.
-- Backend-specific behavior is exercised in-memory via `InMemoryEndToEndTest`, which
-  covers the cross-instance cluster case with a shared `InMemoryJournalSpi`.
+Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
+which reports surviving mutants on every pull request. Arcmutate provides Odyssey's licence free
+of charge. Thank you.
 
 ## License
 

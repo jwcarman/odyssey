@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- A documentation site at <https://jwcarman.org/odyssey/>, and `llms.txt` for coding agents.
+- Each release now carries a CycloneDX SBOM and SLSA build provenance.
+- The configuration properties' defaults now show up in IDE completion.
+
+### Changed
+
+- The build inherits `org.jwcarman:oss-parent`. The published pom therefore has a parent again, and
+  now declares `substrate-api`, `spring-boot`, `spring-context` and `spring-core`, which Odyssey
+  uses directly. The dependencies and versions you get are the same.
+
+### Fixed
+
+- The README's quick start left out `codec-autoconfigure`, without which an application does not
+  start.
+
 ## [0.11.0] - 2026-09-22
 
 ### Changed
