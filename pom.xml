@@ -53,9 +53,9 @@
 
     <properties>
         <java.release>25</java.release>
-        <spring-boot.version>4.1.1</spring-boot.version>
-        <substrate.version>0.10.0</substrate.version>
-        <codec.version>0.10.0</codec.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <substrate.version>0.13.0-SNAPSHOT</substrate.version>
+        <codec.version>0.12.0</codec.version>
 
         <!-- SonarQube Cloud -->
         <sonar.organization>jwcarman</sonar.organization>
@@ -67,6 +67,21 @@
         <module>odyssey</module>
         <module>odyssey-example</module>
     </modules>
+
+    <!-- For unreleased builds of substrate, which publishes them here from its main branch.
+         Remove once substrate.version is a release: this ends up in the published pom. -->
+    <repositories>
+        <repository>
+            <id>central-portal-snapshots</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
 
     <dependencyManagement>
         <dependencies>
