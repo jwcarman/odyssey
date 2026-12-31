@@ -35,6 +35,9 @@ Odyssey, with the Spring Boot starter for its connection. For Redis:
 | DynamoDB | `substrate-dynamodb` |
 | RabbitMQ | `substrate-rabbitmq` |
 
+The backends differ in how they [expire events and streams](lifetimes.md#what-your-backend-enforces).
+Only PostgreSQL enforces the whole `TtlPolicy`.
+
 Odyssey finds the backend by itself. Connection settings are Spring Boot's own, such as
 `spring.data.redis.host`, and each module's settings are in the [Substrate
 documentation](https://github.com/jwcarman/substrate).

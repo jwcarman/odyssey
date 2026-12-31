@@ -89,7 +89,7 @@ resume from.
 | State | What happened | Callback |
 |---|---|---|
 | `Completed` | the stream was completed and every event delivered | `onCompleted` |
-| `Expired` | the stream's time ran out | `onExpired` |
+| `Expired` | the stream's time ran out ([PostgreSQL and in-memory only](lifetimes.md#what-your-backend-enforces)) | `onExpired` |
 | `Deleted` | the stream was deleted | `onDeleted` |
 | `Errored` | the backend failed, an event could not be read, or your mapper threw | `onErrored` |
 | `Cancelled` | this instance is shutting down; the stream lives on | `onCancelled` |

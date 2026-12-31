@@ -22,6 +22,8 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- The documentation says which TTLs each backend enforces. It used to promise all of them on every
+  backend, which only PostgreSQL and the in-memory backend deliver.
 - The README's quick start left out `codec-autoconfigure`, without which an application does not
   start.
 - An exception thrown by a subscriber callback such as `onCompleted` is logged, as documented. It

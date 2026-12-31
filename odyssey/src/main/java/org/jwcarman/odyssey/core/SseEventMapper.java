@@ -71,7 +71,10 @@ public interface SseEventMapper<T> {
     /** The underlying journal was completed naturally by its producer. */
     record Completed() implements TerminalState {}
 
-    /** The underlying journal's inactivity or retention TTL elapsed. */
+    /**
+     * The underlying journal's inactivity or retention TTL elapsed. Only the PostgreSQL and
+     * in-memory backends report this.
+     */
     record Expired() implements TerminalState {}
 
     /** The underlying journal was explicitly deleted. */

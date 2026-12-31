@@ -13,6 +13,7 @@ Maven coordinates: `org.jwcarman.odyssey:odyssey`. Add `org.jwcarman.codec:codec
 - In a controller, read the `Last-Event-ID` header and call `resume` when it is present, `subscribe` when it is not.
 - Each of the three also takes a `SubscriberCustomizer<T>`: `cfg -> cfg.timeout(...).keepAliveInterval(...).mapper(...).onCompleted(...)`.
 - `TtlPolicy(inactivityTtl, entryTtl, retentionTtl)`: the stream's creator sets the inactivity TTL. The entry and retention TTLs come from the handle that publishes or completes.
+- Only PostgreSQL and the in-memory backend enforce the whole `TtlPolicy`. Elsewhere idle streams never expire, so always `complete()` or `delete()`. On Redis each publish resets the whole stream's expiry to its entry TTL, so use one entry TTL per stream.
 - `complete()` and `delete()` end the stream for every subscriber on every instance. They do not release a handle; handles need no closing.
 - A browser's `EventSource` reconnects after a stream completes. Send a closing event from `SseEventMapper.terminal(TerminalState)` and call `source.close()` in the client.
 - `SseEventMapper.TerminalState` is sealed with five cases: `Completed`, `Expired`, `Deleted`, `Errored(Throwable)` and `Cancelled`. A `switch` must cover all five.

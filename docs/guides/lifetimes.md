@@ -3,7 +3,9 @@ description: How long Odyssey keeps events, whose TTL policy applies, and what s
 ---
 # Lifetimes
 
-Every event and every stream expires, so nothing has to be cleaned up. A `TtlPolicy` says when.
+A `TtlPolicy` says how long events and streams should last. How much of it is enforced [depends on
+your backend](#what-your-backend-enforces): only PostgreSQL and the in-memory backend enforce all of
+it.
 
 | Part | How long | Default |
 |---|---|---|
@@ -39,10 +41,39 @@ the longest absence you want to cover.
 Substrate also sets upper limits: by default 24 hours for `inactivityTtl`, 7 days for `entryTtl`
 and 30 days for `retentionTtl`. It rejects anything longer.
 
+## What your backend enforces
+
+Odyssey hands the policy to Substrate, and the backend applies as much of it as it can:
+
+| Backend | `inactivityTtl` | `entryTtl` | `retentionTtl` |
+|---|---|---|---|
+| PostgreSQL, in-memory | enforced | per event | enforced |
+| Redis | not enforced | each publish resets the expiry of the whole stream | expires the stream |
+| MongoDB, Cassandra | not enforced | per event | forgets that the stream was completed |
+| DynamoDB | not enforced | stored, not enforced | stored, not enforced |
+| Hazelcast | not enforced | ignored: the ring buffer's own limits apply | forgets that the stream was completed |
+| NATS, RabbitMQ | not enforced | ignored: the stream's own age and size limits apply | ignored |
+
+On every backend except PostgreSQL and in-memory, this also means:
+
+- **An idle stream does not end.** Its subscribers wait, with keep-alives, and never reach
+  `Expired`. Call `complete()` or `delete()` when the work is over, also when it fails.
+- **Publishing to a completed stream is accepted**, though subscribers that have already finished
+  will not see the event.
+
+!!! warning "On Redis, use one `entryTtl` for a stream"
+
+    The last publish decides when the whole stream goes. An event published with a short `entryTtl`
+    takes the older ones with it, however long they were meant to last.
+
+The in-memory backend enforces everything, so a test that relies on expiry can pass there and still
+not hold in production. Substrate documents [how its backends
+differ](https://jwcarman.org/substrate/primitives/journal/#how-backends-differ) in full.
+
 ## Whose policy applies
 
 - `inactivityTtl` belongs to the stream. The caller that creates the stream sets it, and later
-  callers' values are ignored.
+  callers' values are ignored. Only PostgreSQL and the in-memory backend use it.
 - `entryTtl` belongs to each publish, and `retentionTtl` to the call that completes the stream. Both
   come from the policy of the handle you call.
 
@@ -57,8 +88,9 @@ task.delete();
 ```
 
 `complete()` says there is nothing more to come. Subscribers receive what is left, then their
-connection closes. Later subscribers can still read the events until `retentionTtl` runs out.
-Publishing to a completed stream fails with Substrate's `JournalCompletedException`.
+connection closes. Later subscribers can still read the events until `retentionTtl` runs out, where
+[the backend enforces it](#what-your-backend-enforces). On PostgreSQL and in memory, publishing to a
+completed stream fails with Substrate's `JournalCompletedException`.
 
 `delete()` removes the stream and its events at once, and closes its subscribers.
 
