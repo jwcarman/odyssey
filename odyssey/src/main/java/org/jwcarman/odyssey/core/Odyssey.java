@@ -31,6 +31,7 @@ package org.jwcarman.odyssey.core;
  * with the stream. Each handle applies its own {@linkplain TtlPolicy#entryTtl() entry TTL} to what
  * it publishes, and its own {@linkplain TtlPolicy#retentionTtl() retention TTL} when it completes
  * the stream. Give every caller of a stream the same policy to keep its events' lifetimes the same.
+ * How far each TTL is enforced depends on the backend; see {@link TtlPolicy}.
  *
  * <h2>Flat namespace</h2>
  *

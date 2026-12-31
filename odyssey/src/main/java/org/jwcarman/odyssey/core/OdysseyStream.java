@@ -126,10 +126,10 @@ public interface OdysseyStream<T> {
   SseEmitter replay(int count, SubscriberCustomizer<T> customizer);
 
   /**
-   * Finalize the underlying journal using this handle's retention TTL. After this call, no further
-   * {@link #publish} calls are accepted; existing entries remain readable for the retention window
-   * and subscribers eventually receive a {@link SseEventMapper.TerminalState.Completed} terminal
-   * state.
+   * Finalize the underlying journal using this handle's retention TTL. Do not publish after this
+   * call: the PostgreSQL and in-memory backends reject it, and the others accept events that
+   * finished subscribers never see. Existing entries remain readable for the retention window and
+   * subscribers eventually receive a {@link SseEventMapper.TerminalState.Completed} terminal state.
    *
    * <p>Destructive across all current subscribers -- do not call this to "release" a handle. It is
    * a business decision to close the stream.

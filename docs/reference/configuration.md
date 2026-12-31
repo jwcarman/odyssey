@@ -11,6 +11,9 @@ description: Every Odyssey configuration property, with its default.
 | `odyssey.sse.keep-alive` | `30s` | how long a subscriber waits for an event before it gets a keep-alive comment; must be longer than zero |
 | `odyssey.sse.timeout` | `0` | the `SseEmitter` timeout; `0` means none |
 
+How far these TTLs are enforced [depends on the
+backend](../guides/lifetimes.md#what-your-backend-enforces).
+
 The `default-ttl` properties apply to streams opened without a `TtlPolicy`; see
 [Lifetimes](../guides/lifetimes.md). A subscriber can override the `sse` properties; see
 [Subscribers](../guides/subscribers.md).

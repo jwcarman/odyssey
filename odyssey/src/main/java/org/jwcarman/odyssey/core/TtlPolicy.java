@@ -44,6 +44,11 @@ import java.time.Duration;
  * retentionTtl} come from the policy of the handle that publishes or completes, so handles opened
  * with different policies store events with different lifetimes in one stream.
  *
+ * <p>How much of this is enforced depends on the Substrate backend. PostgreSQL and the in-memory
+ * backend enforce all of it. The others do not enforce {@code inactivityTtl} and accept appends
+ * after completion; on Redis each publish resets the expiry of the whole stream to its {@code
+ * entryTtl}, and some backends ignore {@code entryTtl} and {@code retentionTtl}.
+ *
  * <p>{@code TtlPolicy} is a value type and is safe to hold in {@code static final} constants. The
  * three copy-with helpers ({@link #withInactivityTtl(Duration)}, {@link #withEntryTtl(Duration)},
  * {@link #withRetentionTtl(Duration)}) let callers derive variants from a base policy without
