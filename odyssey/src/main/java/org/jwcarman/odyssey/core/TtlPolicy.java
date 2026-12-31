@@ -21,11 +21,11 @@ import java.time.Duration;
  * A grouped set of TTL durations that together describe the lifetime of one Odyssey stream.
  *
  * <p>Used as the type of {@link org.jwcarman.odyssey.autoconfigure.OdysseyProperties#defaultTtl()}
- * (the default TTL policy applied when {@link Odyssey#stream(String, Class)} creates a new stream)
- * and as the third argument to {@link Odyssey#stream(String, Class, TtlPolicy)} when the caller
- * wants to apply a specific policy. Applications that want several TTL tiers (e.g., short-lived
- * task streams vs. long-lived broadcast streams) should define their own {@code TtlPolicy}
- * constants and pass them to {@code stream(...)}.
+ * (the default TTL policy of streams opened with {@link Odyssey#stream(String, Class)}) and as the
+ * third argument to {@link Odyssey#stream(String, Class, TtlPolicy)} when the caller wants to apply
+ * a specific policy. Applications that want several TTL tiers (e.g., short-lived task streams vs.
+ * long-lived broadcast streams) should define their own {@code TtlPolicy} constants and pass them
+ * to {@code stream(...)}.
  *
  * <p>The three fields map 1:1 to three distinct Substrate lifecycle events:
  *
@@ -40,13 +40,17 @@ import java.time.Duration;
  *       journal expires fully.
  * </ul>
  *
+ * <p>Only {@code inactivityTtl} is fixed when the stream is created. {@code entryTtl} and {@code
+ * retentionTtl} come from the policy of the handle that publishes or completes, so handles opened
+ * with different policies store events with different lifetimes in one stream.
+ *
  * <p>{@code TtlPolicy} is a value type and is safe to hold in {@code static final} constants. The
  * three copy-with helpers ({@link #withInactivityTtl(Duration)}, {@link #withEntryTtl(Duration)},
  * {@link #withRetentionTtl(Duration)}) let callers derive variants from a base policy without
  * mutating it.
  *
  * @param inactivityTtl the journal inactivity TTL
- * @param entryTtl the default per-entry TTL
+ * @param entryTtl the TTL of each entry published through a handle with this policy
  * @param retentionTtl the retention TTL used by {@link OdysseyStream#complete()}
  */
 public record TtlPolicy(Duration inactivityTtl, Duration entryTtl, Duration retentionTtl) {

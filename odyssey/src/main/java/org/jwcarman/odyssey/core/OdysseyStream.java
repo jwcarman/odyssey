@@ -25,10 +25,10 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
  *
  * <h2>Broker semantics</h2>
  *
- * <p>Streams are implicitly created the first time any caller asks for one. TTL is fixed at the
- * first such call for a given name; later callers' TTL argument is ignored and they adopt whatever
- * policy the stream already has. This matches Kafka, ActiveMQ, and NATS JetStream conventions --
- * producers and consumers do not configure retention on every operation.
+ * <p>Streams are implicitly created the first time any caller asks for one. That call fixes the
+ * stream's inactivity TTL. The entry TTL and the retention TTL belong to the handle: {@code
+ * publish} and {@link #complete()} use the ones in the {@link TtlPolicy} this handle was opened
+ * with, whoever created the stream.
  *
  * <p>Type is caller-asserted. Odyssey does not persist or enforce type identity; using the same
  * name with different types across callers produces deserialization errors at publish or subscribe
@@ -126,7 +126,7 @@ public interface OdysseyStream<T> {
   SseEmitter replay(int count, SubscriberCustomizer<T> customizer);
 
   /**
-   * Finalize the underlying journal using the stream's retention TTL. After this call, no further
+   * Finalize the underlying journal using this handle's retention TTL. After this call, no further
    * {@link #publish} calls are accepted; existing entries remain readable for the retention window
    * and subscribers eventually receive a {@link SseEventMapper.TerminalState.Completed} terminal
    * state.

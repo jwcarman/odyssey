@@ -22,11 +22,15 @@ package org.jwcarman.odyssey.core;
  *
  * <h2>Broker semantics</h2>
  *
- * <p>Streams are created implicitly on first reference. The first caller for a given name
- * establishes the stream's TTL policy at the backend; later callers -- in this JVM or any other --
- * silently adopt the existing stream, and their TTL argument is ignored. This matches Kafka,
- * ActiveMQ, and NATS JetStream conventions. There is no declaration step, no "stream not found"
- * error at the Odyssey layer, and no TTL conflict to resolve.
+ * <p>Streams are created implicitly on first reference. There is no declaration step and no "stream
+ * not found" error at the Odyssey layer: later callers -- in this JVM or any other -- get the
+ * existing stream.
+ *
+ * <p>The caller that creates the stream sets its {@linkplain TtlPolicy#inactivityTtl() inactivity
+ * TTL}; later callers' value is ignored. The other two parts of a {@link TtlPolicy} are not stored
+ * with the stream. Each handle applies its own {@linkplain TtlPolicy#entryTtl() entry TTL} to what
+ * it publishes, and its own {@linkplain TtlPolicy#retentionTtl() retention TTL} when it completes
+ * the stream. Give every caller of a stream the same policy to keep its events' lifetimes the same.
  *
  * <h2>Flat namespace</h2>
  *
@@ -64,22 +68,24 @@ package org.jwcarman.odyssey.core;
 public interface Odyssey {
 
   /**
-   * Return a handle to the named stream. If the stream does not exist, it is created with the given
-   * TTL policy; if it already exists, the TTL argument is ignored and the caller receives a handle
-   * to the existing stream.
+   * Return a handle to the named stream. If the stream does not exist, it is created with the
+   * policy's inactivity TTL; if it already exists, it keeps the inactivity TTL it was created with.
+   * Either way, the returned handle uses the policy's entry TTL to publish and its retention TTL to
+   * complete the stream.
    *
    * @param name the caller-supplied stream name; becomes the backend journal key verbatim
    * @param type the typed payload class for publish and subscribe operations
-   * @param ttl the TTL policy to apply if this call creates the stream; ignored otherwise
+   * @param ttl the TTL policy of the returned handle; its inactivity TTL is used only if this call
+   *     creates the stream
    * @param <T> the typed payload type
    * @return a handle to the named stream
    */
   <T> OdysseyStream<T> stream(String name, Class<T> type, TtlPolicy ttl);
 
   /**
-   * Return a handle to the named stream using the default TTL policy from {@link
-   * org.jwcarman.odyssey.autoconfigure.OdysseyProperties#defaultTtl()} if this call creates the
-   * stream.
+   * Return a handle to the named stream, as {@link #stream(String, Class, TtlPolicy)} does with the
+   * default TTL policy from {@link
+   * org.jwcarman.odyssey.autoconfigure.OdysseyProperties#defaultTtl()}.
    *
    * @param name the caller-supplied stream name
    * @param type the typed payload class for publish and subscribe operations
