@@ -1,0 +1,39 @@
+# Odyssey
+
+> Odyssey is clustered, persistent, resumable Server-Sent Events for Spring Boot. Inject `Odyssey`, open a typed `OdysseyStream<T>` by name, then `publish`, `subscribe`, `resume`, `replay`, `complete` or `delete` on it.
+
+Maven coordinates: `org.jwcarman.odyssey:odyssey`. Add `org.jwcarman.codec:codec-autoconfigure` and one Substrate backend module (`org.jwcarman.substrate:substrate-redis`, `substrate-postgresql`, and others). Java 25, Spring Boot 4, Spring MVC. Pre-1.0: a new minor version may change the API. The rules an agent needs:
+
+- `codec-autoconfigure` is required. Without it the application fails to start with a missing `JournalFactory` bean.
+- With no backend module, events are kept in memory: right for tests, wrong for more than one instance.
+- Use matching versions: Odyssey 0.11.0 goes with Substrate 0.10.0 and codec 0.10.0.
+- `odyssey.stream(name, type)` and `odyssey.stream(name, type, ttlPolicy)` create the stream or find it. There is no separate create call.
+- `publish(data)` and `publish(eventType, data)` return the event id. That id is the SSE `Last-Event-ID`.
+- `subscribe()`, `resume(lastEventId)` and `replay(count)` return an `SseEmitter` that is already being written to. Return it from the controller; do not send to it, complete it or start a thread for it.
+- In a controller, read the `Last-Event-ID` header and call `resume` when it is present, `subscribe` when it is not.
+- Each of the three also takes a `SubscriberCustomizer<T>`: `cfg -> cfg.timeout(...).keepAliveInterval(...).mapper(...).onCompleted(...)`.
+- `TtlPolicy(inactivityTtl, entryTtl, retentionTtl)`: the stream's creator sets the inactivity TTL. The entry and retention TTLs come from the handle that publishes or completes.
+- `complete()` and `delete()` end the stream for every subscriber on every instance. They do not release a handle; handles need no closing.
+- A browser's `EventSource` reconnects after a stream completes. Send a closing event from `SseEventMapper.terminal(TerminalState)` and call `source.close()` in the client.
+- `SseEventMapper.TerminalState` is sealed with five cases: `Completed`, `Expired`, `Deleted`, `Errored(Throwable)` and `Cancelled`. A `switch` must cover all five.
+- A custom `SseEventMapper` must set `id(event.id())`, or clients cannot resume.
+- Public API is in `org.jwcarman.odyssey.core`. Do not use `org.jwcarman.odyssey.engine`.
+- Do not wrap streams in Reactor or WebFlux types.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/odyssey/guides/getting-started/index.md): dependencies, the first stream, publishing, subscribing and resuming
+- [Clustering](https://jwcarman.org/odyssey/guides/clustering/index.md): backends, versions and proxies
+
+## Guides
+
+- [Streams](https://jwcarman.org/odyssey/guides/streams/index.md): the handle, names, types and where a subscriber starts
+- [Lifetimes](https://jwcarman.org/odyssey/guides/lifetimes/index.md): TTLs and how a stream ends
+- [Subscribers](https://jwcarman.org/odyssey/guides/subscribers/index.md): timeouts, custom frames, closing events and callbacks
+- [Testing](https://jwcarman.org/odyssey/guides/testing/index.md): testing an SSE endpoint in memory
+- [Native Images](https://jwcarman.org/odyssey/guides/native-images/index.md): GraalVM hints
+
+## Reference
+
+- [Configuration](https://jwcarman.org/odyssey/reference/configuration/index.md): every property and its default
+- [Changelog](https://github.com/jwcarman/odyssey/blob/main/CHANGELOG.md)
