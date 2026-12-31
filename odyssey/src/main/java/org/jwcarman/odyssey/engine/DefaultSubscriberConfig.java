@@ -16,6 +16,7 @@
 package org.jwcarman.odyssey.engine;
 
 import java.time.Duration;
+import java.util.Objects;
 import java.util.function.Consumer;
 import org.jwcarman.odyssey.core.SseEventMapper;
 import org.jwcarman.odyssey.core.SubscriberConfig;
@@ -38,55 +39,55 @@ class DefaultSubscriberConfig<T> implements SubscriberConfig<T> {
 
   @Override
   public SubscriberConfig<T> timeout(Duration timeout) {
-    this.timeout = timeout;
+    this.timeout = requireNotNegative(timeout);
     return this;
   }
 
   @Override
   public SubscriberConfig<T> keepAliveInterval(Duration interval) {
-    this.keepAliveInterval = interval;
+    this.keepAliveInterval = requirePositive(interval);
     return this;
   }
 
   @Override
   public SubscriberConfig<T> mapper(SseEventMapper<T> mapper) {
-    this.mapper = mapper;
+    this.mapper = Objects.requireNonNull(mapper, "mapper");
     return this;
   }
 
   @Override
   public SubscriberConfig<T> onCompleted(Runnable action) {
-    this.onCompleted = action;
+    this.onCompleted = Objects.requireNonNull(action, "onCompleted");
     return this;
   }
 
   @Override
   public SubscriberConfig<T> onExpired(Runnable action) {
-    this.onExpired = action;
+    this.onExpired = Objects.requireNonNull(action, "onExpired");
     return this;
   }
 
   @Override
   public SubscriberConfig<T> onDeleted(Runnable action) {
-    this.onDeleted = action;
+    this.onDeleted = Objects.requireNonNull(action, "onDeleted");
     return this;
   }
 
   @Override
   public SubscriberConfig<T> onErrored(Consumer<Throwable> action) {
-    this.onErrored = action;
+    this.onErrored = Objects.requireNonNull(action, "onErrored");
     return this;
   }
 
   @Override
   public SubscriberConfig<T> onCancelled(Runnable action) {
-    this.onCancelled = action;
+    this.onCancelled = Objects.requireNonNull(action, "onCancelled");
     return this;
   }
 
   @Override
   public SubscriberConfig<T> onSubscribe(SubscriberConfig.SubscribeHook action) {
-    this.onSubscribe = action;
+    this.onSubscribe = Objects.requireNonNull(action, "onSubscribe");
     return this;
   }
 
@@ -124,5 +125,19 @@ class DefaultSubscriberConfig<T> implements SubscriberConfig<T> {
 
   Runnable onCancelled() {
     return onCancelled;
+  }
+
+  private static Duration requireNotNegative(Duration timeout) {
+    if (Objects.requireNonNull(timeout, "timeout").isNegative()) {
+      throw new IllegalArgumentException("timeout must not be negative: " + timeout);
+    }
+    return timeout;
+  }
+
+  private static Duration requirePositive(Duration interval) {
+    if (!Objects.requireNonNull(interval, "keepAliveInterval").isPositive()) {
+      throw new IllegalArgumentException("keepAliveInterval must be positive: " + interval);
+    }
+    return interval;
   }
 }

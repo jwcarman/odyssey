@@ -8,7 +8,7 @@ description: Every Odyssey configuration property, with its default.
 | `odyssey.default-ttl.inactivity-ttl` | `1h` | how long a stream lives without a new event |
 | `odyssey.default-ttl.entry-ttl` | `1h` | how long each event can be read |
 | `odyssey.default-ttl.retention-ttl` | `5m` | how long a stream can be read after `complete()` |
-| `odyssey.sse.keep-alive` | `30s` | how long a subscriber waits for an event before it gets a keep-alive comment |
+| `odyssey.sse.keep-alive` | `30s` | how long a subscriber waits for an event before it gets a keep-alive comment; must be longer than zero |
 | `odyssey.sse.timeout` | `0` | the `SseEmitter` timeout; `0` means none |
 
 The `default-ttl` properties apply to streams opened without a `TtlPolicy`; see

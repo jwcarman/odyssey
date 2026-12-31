@@ -97,6 +97,7 @@ class SseJournalAdapter<T> {
     Thread.ofVirtual().name("odyssey-writer-" + streamName).start(this::writerLoop);
   }
 
+  /** Called when the connection has ended, whatever the state of the stream. */
   void close() {
     if (closed.compareAndSet(false, true)) {
       log.debug("[{}] Closing adapter", streamName);
@@ -106,7 +107,7 @@ class SseJournalAdapter<T> {
 
   private void writerLoop() {
     log.debug("[{}] Writer thread started", streamName);
-    Throwable erroredCause = null;
+    Throwable unreportedError = null;
     try {
       sendComment("connected");
       config.onSubscribe().accept(emitter);
@@ -125,59 +126,87 @@ class SseJournalAdapter<T> {
           }
           case NextResult.Completed<JournalEntry<StoredEvent>>() -> {
             log.debug("[{}] Source completed", streamName);
-            trySendTerminal(new TerminalState.Completed());
-            config.onCompleted().run();
+            endWith(new TerminalState.Completed(), config.onCompleted());
             running = false;
           }
           case NextResult.Expired<JournalEntry<StoredEvent>>() -> {
             log.debug("[{}] Source expired", streamName);
-            trySendTerminal(new TerminalState.Expired());
-            config.onExpired().run();
+            endWith(new TerminalState.Expired(), config.onExpired());
             running = false;
           }
           case NextResult.Deleted<JournalEntry<StoredEvent>>() -> {
             log.debug("[{}] Source deleted", streamName);
-            trySendTerminal(new TerminalState.Deleted());
-            config.onDeleted().run();
+            endWith(new TerminalState.Deleted(), config.onDeleted());
             running = false;
           }
           case NextResult.Errored<JournalEntry<StoredEvent>>(Throwable cause) -> {
             log.debug("[{}] Source errored", streamName, cause);
-            boolean emitted = trySendTerminal(new TerminalState.Errored(cause));
-            config.onErrored().accept(cause);
-            if (!emitted) {
-              erroredCause = cause;
-            }
+            unreportedError = endWithError(cause);
             running = false;
           }
           case NextResult.Cancelled<JournalEntry<StoredEvent>>() -> {
             log.debug("[{}] Source cancelled", streamName);
-            trySendTerminal(new TerminalState.Cancelled());
-            config.onCancelled().run();
+            endCancelled();
             running = false;
           }
         }
       }
+      if (running) {
+        // Cancelled while this thread was busy, so next() never got to say so.
+        endCancelled();
+      }
     } catch (JournalExpiredException _) {
       log.debug("[{}] Journal expired mid-stream", streamName);
-      trySendTerminal(new TerminalState.Expired());
-      config.onExpired().run();
+      endWith(new TerminalState.Expired(), config.onExpired());
     } catch (IOException _) {
       log.debug("[{}] Client disconnected", streamName);
       close();
-    } catch (Exception unexpected) {
-      log.debug("[{}] Unexpected error in writer loop", streamName, unexpected);
-      erroredCause = unexpected;
+    } catch (RuntimeException failure) {
+      if (closed.get()) {
+        log.debug("[{}] Connection ended while sending", streamName, failure);
+      } else {
+        log.debug("[{}] Failed to deliver to the subscriber", streamName, failure);
+        unreportedError = endWithError(failure);
+      }
+      close();
     }
 
     try {
-      if (erroredCause != null) {
-        emitter.completeWithError(erroredCause);
+      if (unreportedError != null) {
+        emitter.completeWithError(unreportedError);
       } else {
         emitter.complete();
       }
     } catch (RuntimeException e) {
       log.debug("[{}] Emitter already closed by container", streamName, e);
+    }
+  }
+
+  private void endWith(TerminalState state, Runnable callback) {
+    trySendTerminal(emitter, config, streamName, state);
+    runQuietly(callback, streamName);
+  }
+
+  /**
+   * End the subscription because of an error.
+   *
+   * @return the error, or null if the mapper has already told the client about it in-band
+   */
+  private Throwable endWithError(Throwable cause) {
+    boolean reported =
+        trySendTerminal(emitter, config, streamName, new TerminalState.Errored(cause));
+    runQuietly(() -> config.onErrored().accept(cause), streamName);
+    return reported ? null : cause;
+  }
+
+  /**
+   * End the subscription because its source was cancelled. If {@link #close()} did that, the
+   * connection was already gone: there is nobody to send a frame to, and the client leaving is not
+   * a terminal state.
+   */
+  private void endCancelled() {
+    if (!closed.get()) {
+      endWith(new TerminalState.Cancelled(), config.onCancelled());
     }
   }
 
@@ -190,75 +219,69 @@ class SseJournalAdapter<T> {
     DeliveredEvent<T> event =
         new DeliveredEvent<>(
             entry.id(), streamName, entry.timestamp(), stored.eventType(), data, stored.metadata());
-    emitter.send(config.mapper().map(event));
+    send(config.mapper().map(event));
   }
 
   private void sendComment(String comment) throws IOException {
-    emitter.send(SseEmitter.event().comment(comment));
+    send(SseEmitter.event().comment(comment));
+  }
+
+  /**
+   * Send a frame, reporting an emitter that Spring has already completed as the disconnect it is.
+   * Spring marks the emitter complete before it runs the callbacks that lead to {@link #close()},
+   * and a send in between fails with an {@link IllegalStateException}. That one has no cause; one
+   * that wraps a failure to write the frame does.
+   */
+  private void send(SseEmitter.SseEventBuilder frame) throws IOException {
+    try {
+      emitter.send(frame);
+    } catch (IllegalStateException e) {
+      if (e.getCause() == null) {
+        throw new IOException("The connection has already ended", e);
+      }
+      throw e;
+    }
   }
 
   /**
    * Invoke the user's {@code terminal(TerminalState)} hook and, if it returns a frame, try to send
    * it. Returns {@code true} if a frame was successfully written to the emitter.
    */
-  private boolean trySendTerminal(TerminalState state) {
-    Optional<SseEmitter.SseEventBuilder> frame;
+  private static <T> boolean trySendTerminal(
+      SseEmitter emitter,
+      DefaultSubscriberConfig<T> config,
+      String streamName,
+      TerminalState state) {
     try {
-      frame = config.mapper().terminal(state);
-    } catch (Exception _) {
-      log.debug("[{}] Error building terminal event", streamName);
+      Optional<SseEmitter.SseEventBuilder> frame = config.mapper().terminal(state);
+      if (frame.isEmpty()) {
+        return false;
+      }
+      emitter.send(frame.get());
+      return true;
+    } catch (IOException | RuntimeException e) {
+      log.debug("[{}] Failed to send terminal event for {}", streamName, state, e);
       return false;
     }
-    return frame.map(this::sendTerminalFrame).orElse(false);
   }
 
-  private boolean sendTerminalFrame(SseEmitter.SseEventBuilder frame) {
+  /** A callback only observes the end of the subscription, so its failure must not change it. */
+  private static void runQuietly(Runnable callback, String streamName) {
     try {
-      emitter.send(frame);
-      return true;
-    } catch (IOException _) {
-      log.debug("[{}] Failed to send terminal event", streamName);
-      return false;
+      callback.run();
+    } catch (RuntimeException e) {
+      log.warn("[{}] Subscriber callback threw", streamName, e);
     }
   }
 
   /**
    * Static path for the "journal expired at subscribe time" case where no adapter instance exists.
-   * Fires the terminal hook, runs the onExpired callback, and completes the emitter. Kept small and
-   * local so the instance path stays simple.
+   * Fires the terminal hook, runs the onExpired callback, and completes the emitter.
    */
   private static <T> void fireTerminalExpired(
       SseEmitter emitter, DefaultSubscriberConfig<T> config, String streamName) {
-    sendExpiredFrame(emitter, config, streamName);
-    runOnExpiredQuietly(config, streamName);
+    trySendTerminal(emitter, config, streamName, new TerminalState.Expired());
+    runQuietly(config.onExpired(), streamName);
     emitter.complete();
-  }
-
-  private static <T> void sendExpiredFrame(
-      SseEmitter emitter, DefaultSubscriberConfig<T> config, String streamName) {
-    Optional<SseEmitter.SseEventBuilder> frame;
-    try {
-      frame = config.mapper().terminal(new TerminalState.Expired());
-    } catch (Exception _) {
-      log.debug("[{}] Error building terminal-expired event", streamName);
-      return;
-    }
-    if (frame.isEmpty()) {
-      return;
-    }
-    try {
-      emitter.send(frame.get());
-    } catch (IOException _) {
-      log.debug("[{}] Failed to send terminal-expired event", streamName);
-    }
-  }
-
-  private static <T> void runOnExpiredQuietly(
-      DefaultSubscriberConfig<T> config, String streamName) {
-    try {
-      config.onExpired().run();
-    } catch (Exception _) {
-      log.debug("[{}] onExpired callback threw", streamName);
-    }
   }
 }

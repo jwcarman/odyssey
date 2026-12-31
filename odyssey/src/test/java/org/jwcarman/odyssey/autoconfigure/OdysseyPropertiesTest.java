@@ -15,10 +15,13 @@
  */
 package org.jwcarman.odyssey.autoconfigure;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Configuration;
@@ -64,5 +67,21 @@ class OdysseyPropertiesTest {
           assertEquals(Duration.ofMinutes(30), properties.defaultTtl().entryTtl());
           assertEquals(Duration.ofMinutes(15), properties.defaultTtl().retentionTtl());
         });
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "odyssey.sse.keep-alive=0s",
+        "odyssey.sse.keep-alive=-1s",
+        "odyssey.sse.timeout=-1s"
+      })
+  void invalidValuesStopTheApplicationFromStarting(String property) {
+    contextRunner
+        .withPropertyValues(property)
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .hasRootCauseInstanceOf(IllegalArgumentException.class));
   }
 }

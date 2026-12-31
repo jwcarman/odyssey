@@ -16,13 +16,29 @@
 package org.jwcarman.odyssey.autoconfigure;
 
 import java.time.Duration;
+import java.util.Objects;
 
 /**
  * SSE-specific configuration grouped under {@code odyssey.sse} in properties. The field names
  * intentionally omit the "sse" prefix because the enclosing {@link OdysseyProperties#sse()}
  * accessor already provides that namespace.
  *
- * @param timeout the {@code SseEmitter} timeout; {@link Duration#ZERO} means no timeout
- * @param keepAlive the interval between keep-alive comments sent to SSE subscribers
+ * @param timeout the {@code SseEmitter} timeout; {@link Duration#ZERO} means no timeout; must not
+ *     be negative
+ * @param keepAlive the interval between keep-alive comments sent to SSE subscribers; must be
+ *     positive
  */
-public record SseProperties(Duration timeout, Duration keepAlive) {}
+public record SseProperties(Duration timeout, Duration keepAlive) {
+
+  /**
+   * Rejects a negative timeout and a keep-alive that is not positive, so a bad value fails early.
+   */
+  public SseProperties {
+    if (Objects.requireNonNull(timeout, "timeout").isNegative()) {
+      throw new IllegalArgumentException("timeout must not be negative: " + timeout);
+    }
+    if (!Objects.requireNonNull(keepAlive, "keepAlive").isPositive()) {
+      throw new IllegalArgumentException("keepAlive must be positive: " + keepAlive);
+    }
+  }
+}

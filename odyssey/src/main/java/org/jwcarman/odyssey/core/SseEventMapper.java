@@ -36,6 +36,8 @@ public interface SseEventMapper<T> {
   /**
    * Map a delivered event to an SSE frame. Called once per value produced by the subscription.
    *
+   * <p>An exception thrown here ends the subscription in the {@link TerminalState.Errored} state.
+   *
    * @param event the delivered event
    * @return the SSE frame to send to the client
    */
@@ -44,6 +46,8 @@ public interface SseEventMapper<T> {
   /**
    * Optionally map a terminal state to an SSE frame. Called once per subscription, just before the
    * emitter closes. Return {@link Optional#empty()} (the default) to not emit any terminal frame.
+   * Not called when the connection ends first, because the client went away or the emitter timed
+   * out.
    *
    * <p>For {@link TerminalState.Errored}, returning a frame means the error has been signaled
    * in-band and the emitter will be closed normally via {@code complete()}. Returning empty for
@@ -74,9 +78,10 @@ public interface SseEventMapper<T> {
     record Deleted() implements TerminalState {}
 
     /**
-     * A backend error terminated the subscription.
+     * An error ended the subscription: the backend failed, a stored event could not be read, or the
+     * mapper itself threw.
      *
-     * @param cause the underlying throwable reported by the Substrate subscription
+     * @param cause what went wrong
      */
     record Errored(Throwable cause) implements TerminalState {}
 
