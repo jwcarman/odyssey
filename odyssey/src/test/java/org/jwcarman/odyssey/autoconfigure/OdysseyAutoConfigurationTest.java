@@ -35,10 +35,9 @@ class OdysseyAutoConfigurationTest {
 
   @Test
   void createsOdysseyBean() {
-    contextRunner.run(
-        context -> {
-          assertThat(context).hasSingleBean(Odyssey.class);
-        });
+    contextRunner.run(context -> {
+      assertThat(context).hasSingleBean(Odyssey.class);
+    });
   }
 
   @Test
@@ -46,10 +45,9 @@ class OdysseyAutoConfigurationTest {
     Odyssey custom = Mockito.mock(Odyssey.class);
     contextRunner
         .withBean(Odyssey.class, () -> custom)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(Odyssey.class);
-              assertThat(context.getBean(Odyssey.class)).isSameAs(custom);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(Odyssey.class);
+          assertThat(context.getBean(Odyssey.class)).isSameAs(custom);
+        });
   }
 }

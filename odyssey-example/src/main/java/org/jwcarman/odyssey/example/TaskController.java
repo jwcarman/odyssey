@@ -50,22 +50,21 @@ public class TaskController {
     OdysseyStream<TaskProgress> s = streams.taskProgress(taskId);
 
     Thread.ofVirtual()
-        .start(
-            () -> {
-              try {
-                s.publish(PROGRESS_EVENT, new TaskProgress(0, "Starting..."));
-                Thread.sleep(1500);
-                s.publish(PROGRESS_EVENT, new TaskProgress(33, "Processing..."));
-                Thread.sleep(1500);
-                s.publish(PROGRESS_EVENT, new TaskProgress(66, "Almost done..."));
-                Thread.sleep(1500);
-                s.publish("complete", new TaskProgress(100, "Done!"));
-              } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
-              } finally {
-                s.complete();
-              }
-            });
+        .start(() -> {
+          try {
+            s.publish(PROGRESS_EVENT, new TaskProgress(0, "Starting..."));
+            Thread.sleep(1500);
+            s.publish(PROGRESS_EVENT, new TaskProgress(33, "Processing..."));
+            Thread.sleep(1500);
+            s.publish(PROGRESS_EVENT, new TaskProgress(66, "Almost done..."));
+            Thread.sleep(1500);
+            s.publish("complete", new TaskProgress(100, "Done!"));
+          } catch (InterruptedException _) {
+            Thread.currentThread().interrupt();
+          } finally {
+            s.complete();
+          }
+        });
 
     return Map.of("streamName", taskId, "servedBy", hostname.get());
   }

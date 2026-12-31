@@ -29,8 +29,8 @@
  * optionally emit terminal SSE frames via {@link
  * org.jwcarman.odyssey.core.SseEventMapper#terminal(org.jwcarman.odyssey.core.SseEventMapper.TerminalState)}.
  *
- * <p>Odyssey's internals (publisher/subscriber implementations, writer-loop adapter, package-
- * private event wrappers) live in {@code org.jwcarman.odyssey.engine} and are not part of the
- * public API.
+ * <p>Odyssey's internals (publisher/subscriber implementations, writer-loop adapter,
+ * package-private event wrappers) live in {@code org.jwcarman.odyssey.engine} and are not part of
+ * the public API.
  */
 package org.jwcarman.odyssey.core;

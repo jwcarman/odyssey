@@ -82,21 +82,18 @@ class SseJournalAdapter<T> {
   }
 
   void begin() {
-    emitter.onCompletion(
-        () -> {
-          log.debug("[{}] SseEmitter completed", streamName);
-          close();
-        });
-    emitter.onError(
-        _ -> {
-          log.debug("[{}] SseEmitter error", streamName);
-          close();
-        });
-    emitter.onTimeout(
-        () -> {
-          log.debug("[{}] SseEmitter timed out", streamName);
-          close();
-        });
+    emitter.onCompletion(() -> {
+      log.debug("[{}] SseEmitter completed", streamName);
+      close();
+    });
+    emitter.onError(_ -> {
+      log.debug("[{}] SseEmitter error", streamName);
+      close();
+    });
+    emitter.onTimeout(() -> {
+      log.debug("[{}] SseEmitter timed out", streamName);
+      close();
+    });
     Thread.ofVirtual().name("odyssey-writer-" + streamName).start(this::writerLoop);
   }
 
