@@ -34,6 +34,10 @@
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.substrate</groupId>
+            <artifactId>substrate-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jwcarman.substrate</groupId>
             <artifactId>substrate-core</artifactId>
         </dependency>
         <dependency>
@@ -44,6 +48,18 @@
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -65,7 +81,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-test-autoconfigure</artifactId>
+            <artifactId>spring-boot-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -87,10 +103,33 @@
             <artifactId>logback-classic</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.awaitility</groupId>
-            <artifactId>awaitility</artifactId>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <configuration>
+                    <ignoredUnusedDeclaredDependencies combine.children="append">
+                        <!-- The logging backend while the tests run. -->
+                        <ignoredUnusedDeclaredDependency>ch.qos.logback:logback-classic</ignoredUnusedDeclaredDependency>
+                    </ignoredUnusedDeclaredDependencies>
+                    <!-- Substrate's journals and the Jackson codec do the work at run time, through
+                         auto-configuration, so main code never names them. The tests build them by
+                         hand, and reach codec-core and spring-beans through them. -->
+                    <ignoredNonTestScopedDependencies combine.children="append">
+                        <ignoredNonTestScopedDependency>org.jwcarman.substrate:substrate-core</ignoredNonTestScopedDependency>
+                        <ignoredNonTestScopedDependency>org.jwcarman.codec:codec-jackson</ignoredNonTestScopedDependency>
+                        <ignoredNonTestScopedDependency>org.jwcarman.codec:codec-core</ignoredNonTestScopedDependency>
+                        <ignoredNonTestScopedDependency>org.springframework:spring-beans</ignoredNonTestScopedDependency>
+                    </ignoredNonTestScopedDependencies>
+                    <ignoredUsedUndeclaredDependencies combine.children="append">
+                        <ignoredUsedUndeclaredDependency>org.jwcarman.codec:codec-core</ignoredUsedUndeclaredDependency>
+                        <ignoredUsedUndeclaredDependency>org.springframework:spring-beans</ignoredUsedUndeclaredDependency>
+                    </ignoredUsedUndeclaredDependencies>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
