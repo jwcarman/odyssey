@@ -12,28 +12,28 @@ classPath:
 - {name: org.jwcarman.odyssey.autoconfigure.OdysseyConfigurationMetadataTest$PropertiesConfiguration,
   hash: 2644519063, hierarchicalHash: 1016d1af0}
 - {name: org.jwcarman.odyssey.autoconfigure.OdysseyProperties, hash: 1771709761, hierarchicalHash: 699a2541}
-- {name: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest, hash: 4118575588,
-  hierarchicalHash: f57c79e4}
+- {name: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest, hash: 993907400,
+  hierarchicalHash: 3b3dd2c8}
 - {name: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest$PropertiesConfiguration,
-  hash: 2858489644, hierarchicalHash: 19fdd9110}
-- {name: org.jwcarman.odyssey.autoconfigure.SseProperties, hash: 3426125342, hierarchicalHash: cc36861e}
+  hash: 2875987759, hierarchicalHash: e6a9e9f7}
+- {name: org.jwcarman.odyssey.autoconfigure.SseProperties, hash: 1006012126, hierarchicalHash: 3bf686de}
 - {name: org.jwcarman.odyssey.core.DeliveredEvent, hash: 3970946335, hierarchicalHash: ecafd51f}
 - {name: org.jwcarman.odyssey.core.DeliveredEventTest, hash: 4263006570, hierarchicalHash: fe18516a}
 - {name: org.jwcarman.odyssey.core.DeliveredEventTest$1Payload, hash: 1020560923, hierarchicalHash: 13aecd785}
 - {name: org.jwcarman.odyssey.core.Odyssey, hash: 21813481, hierarchicalHash: 14cd8e9}
 - {name: org.jwcarman.odyssey.core.OdysseyStream, hash: 4154334765, hierarchicalHash: f79e1e2d}
-- {name: org.jwcarman.odyssey.core.SseEventMapper, hash: 1961732163, hierarchicalHash: 74eda843}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState, hash: 2604522595, hierarchicalHash: 1102b84a6}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Cancelled, hash: 2945686685,
-  hierarchicalHash: 14ad17900}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Completed, hash: 3484720401,
-  hierarchicalHash: 16af27974}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Deleted, hash: 2367068089,
-  hierarchicalHash: 12854741c}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Errored, hash: 1528281589,
-  hierarchicalHash: f6559658}
-- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Expired, hash: 450402377,
-  hierarchicalHash: b61674ac}
+- {name: org.jwcarman.odyssey.core.SseEventMapper, hash: 2420877408, hierarchicalHash: 904ba860}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState, hash: 2604522595, hierarchicalHash: 12b8984c3}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Cancelled, hash: 3219954865,
+  hierarchicalHash: 15b2a7914}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Completed, hash: 3704134945,
+  hierarchicalHash: '178067984'}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Deleted, hash: 2586482633,
+  hierarchicalHash: 13568742c}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Errored, hash: 1932966414,
+  hierarchicalHash: '10e749671'}
+- {name: org.jwcarman.odyssey.core.SseEventMapper$TerminalState$Expired, hash: 669816921,
+  hierarchicalHash: c32a74bc}
 - {name: org.jwcarman.odyssey.core.SseEventMapperTest, hash: 1966761297, hierarchicalHash: 753a6551}
 - {name: org.jwcarman.odyssey.core.SseEventMapperTest$1, hash: 260835777, hierarchicalHash: 84c66f12}
 - {name: org.jwcarman.odyssey.core.SseEventMapperTest$TestPayload, hash: 3153234845,
@@ -52,26 +52,49 @@ classPath:
 - {name: org.jwcarman.odyssey.engine.DefaultOdysseyTest, hash: 1567091738, hierarchicalHash: 5d67ec1a}
 - {name: org.jwcarman.odyssey.engine.DefaultOdysseyTest$TestEvent, hash: 1939639788,
   hierarchicalHash: d1047a06}
-- {name: org.jwcarman.odyssey.engine.DefaultSubscriberConfig, hash: 1366694278, hierarchicalHash: '51761986'}
-- {name: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, hash: 1932609867,
-  hierarchicalHash: 7331494b}
+- {name: org.jwcarman.odyssey.engine.DefaultSubscriberConfig, hash: 1331412078, hierarchicalHash: 4f5bbc6e}
+- {name: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, hash: 307462333, hierarchicalHash: 125380bd}
+- {name: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest$When_a_setting_is_not_valid,
+  hash: 2775519850, hierarchicalHash: b7c29327}
 - {name: org.jwcarman.odyssey.engine.InMemoryEndToEndTest, hash: 117869617, hierarchicalHash: 7068c31}
 - {name: org.jwcarman.odyssey.engine.InMemoryEndToEndTest$OrderEvent, hash: 1496820066,
   hierarchicalHash: '603e3593'}
 - {name: org.jwcarman.odyssey.engine.OdysseyRuntimeHints, hash: 3965933579, hierarchicalHash: ec63580b}
 - {name: org.jwcarman.odyssey.engine.OdysseyRuntimeHintsTest, hash: 1396998532, hierarchicalHash: '53448184'}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapter, hash: 1735796136, hierarchicalHash: 677625a8}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest, hash: 3728379334, hierarchicalHash: de3a8dc6}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$1, hash: 3450957879, hierarchicalHash: 1abebfdfd}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$2, hash: 1619802078, hierarchicalHash: 13ec6c5a4}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$3, hash: 1691189209, hierarchicalHash: 143080d9f}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$4, hash: 3496677655, hierarchicalHash: 1aea59edd}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$5, hash: 295189835, hierarchicalHash: efd2cb11}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$6, hash: 1938163019, hierarchicalHash: 151c09311}
-- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$TestData, hash: 3097268628,
-  hierarchicalHash: 196d71f5a}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapter, hash: 887654883, hierarchicalHash: 34e889e3}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest, hash: 2359837523, hierarchicalHash: 8ca84353}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$1, hash: 3497357370, hierarchicalHash: 15d1db38d}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$2, hash: 4137433222, hierarchicalHash: 183447bd9}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$3, hash: 4208820353, hierarchicalHash: 18785c3d4}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$4, hash: 1694634431, hierarchicalHash: f1aa5512}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$5, hash: 2816490995, hierarchicalHash: '134888146'}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$6, hash: 2747532277, hierarchicalHash: 1306c4748}
+- {name: org.jwcarman.odyssey.engine.SseJournalAdapterTest$TestData, hash: 3175584153,
+  hierarchicalHash: 149efd4ec}
 - {name: org.jwcarman.odyssey.engine.StoredEvent, hash: 3181455823, hierarchicalHash: bda129cf}
 - {name: org.jwcarman.odyssey.engine.StoredEventTest, hash: 2472760740, hierarchicalHash: 936355a4}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest, hash: 3934443656,
+  hierarchicalHash: ea82d888}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$ClosingMapper, hash: 264924738,
+  hierarchicalHash: fa4d46ca}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$Count, hash: 367171518,
+  hierarchicalHash: '100657046'}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$Greeting, hash: 1953409880,
+  hierarchicalHash: 15ef183e0}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$StreamController,
+  hash: 3734412858, hierarchicalHash: 1c91976c2}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$When_a_stored_event_does_not_fit_the_type,
+  hash: 4174814958, hierarchicalHash: '1e3597776'}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$When_the_connection_ends_first,
+  hash: 3403060511, hierarchicalHash: 1b5596da7}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$When_the_connection_ends_first$1,
+  hash: 3870334123, hierarchicalHash: 1c151a00c}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$When_the_instance_shuts_down,
+  hash: 3723927840, hierarchicalHash: 1c87979a8}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$When_the_mapper_throws,
+  hash: 860062475, hierarchicalHash: 11dc65b93}
+- {name: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest$When_the_stream_ends_normally,
+  hash: 1161378851, hierarchicalHash: 12fbc14ab}
 files:
 - name: DefaultOdyssey.java
   classes:
@@ -85,7 +108,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyTest]/[method:nameRoundTripsVerbatim()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 60
       method: stream
       methodDesc: (Ljava/lang/String;Ljava/lang/Class;Lorg/jwcarman/odyssey/core/TtlPolicy;)Lorg/jwcarman/odyssey/core/OdysseyStream;
@@ -94,7 +118,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyTest]/[method:streamCreatesJournalWithExplicitTtl()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 65
       method: createOrConnect
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/odyssey/core/TtlPolicy;)Lorg/jwcarman/substrate/journal/Journal;
@@ -103,7 +128,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.InMemoryEndToEndTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.InMemoryEndToEndTest]/[method:streamNameRoundTripsThroughConnect()]
       killingTestClass: org.jwcarman.odyssey.engine.InMemoryEndToEndTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 67
       method: createOrConnect
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/odyssey/core/TtlPolicy;)Lorg/jwcarman/substrate/journal/Journal;
@@ -112,7 +138,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.InMemoryEndToEndTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.InMemoryEndToEndTest]/[method:twoOdysseyInstancesSeeEachOthersEvents()]
       killingTestClass: org.jwcarman.odyssey.engine.InMemoryEndToEndTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: DefaultOdysseyStream.java
   classes:
   - name: org.jwcarman.odyssey.engine.DefaultOdysseyStream
@@ -136,7 +163,7 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:publishWithoutEventTypeAppendsWithNullEventType()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 75
       method: publish
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
@@ -146,7 +173,7 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:publishWithEventTypeAppendsWithEntryTtl()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 80
       method: subscribe
       methodDesc: ()Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;
@@ -166,7 +193,7 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:subscribeReturnsEmitter()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 90
       method: resume
       methodDesc: (Ljava/lang/String;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;
@@ -206,8 +233,9 @@ files:
       methodDesc: (I)Lorg/jwcarman/substrate/BlockingSubscription;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [7]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 105
       method: replay
       methodDesc: (ILorg/jwcarman/odyssey/core/SubscriberCustomizer;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;
@@ -216,7 +244,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:replayReturnsEmitter()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 111
       method: complete
       methodDesc: ()V
@@ -226,7 +255,7 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:completeUsesRetentionTtl()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 117
       method: delete
       methodDesc: ()V
@@ -242,9 +271,9 @@ files:
       methodDesc: (Lorg/jwcarman/odyssey/core/SubscriberCustomizer;Ljava/util/function/Supplier;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [28]
-      status: SURVIVED
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 126
       method: startAdapter
       methodDesc: (Lorg/jwcarman/odyssey/core/SubscriberCustomizer;Ljava/util/function/Supplier;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;
@@ -254,7 +283,7 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:subscribeReturnsEmitter()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 134
       method: buildSubscriberConfig
       methodDesc: (Lorg/jwcarman/odyssey/core/SubscriberCustomizer;)Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;
@@ -264,7 +293,7 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:subscriberCustomizerRunsOnEverySubscribeShape()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 135
       method: buildSubscriberConfig
       methodDesc: (Lorg/jwcarman/odyssey/core/SubscriberCustomizer;)Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;
@@ -274,101 +303,104 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest]/[method:subscribeReturnsEmitter()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: DefaultSubscriberConfig.java
   classes:
   - name: org.jwcarman.odyssey.engine.DefaultSubscriberConfig
     mutants:
-    - line: 42
+    - line: 43
       method: timeout
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [10]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:timeoutSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
-    - line: 48
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 49
       method: keepAliveInterval
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [10]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:keepAliveIntervalSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
         org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 54
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 55
       method: mapper
       methodDesc: (Lorg/jwcarman/odyssey/core/SseEventMapper;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:mapperSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]
-    - line: 60
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 61
       method: onCompleted
       methodDesc: (Ljava/lang/Runnable;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onCompletedSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 66
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 67
       method: onExpired
       methodDesc: (Ljava/lang/Runnable;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onExpiredSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 72
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 73
       method: onDeleted
       methodDesc: (Ljava/lang/Runnable;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onDeletedSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 78
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 79
       method: onErrored
       methodDesc: (Ljava/util/function/Consumer;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onErroredSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 84
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 85
       method: onCancelled
       methodDesc: (Ljava/lang/Runnable;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onCancelledSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 90
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 91
       method: onSubscribe
       methodDesc: (Lorg/jwcarman/odyssey/core/SubscriberConfig$SubscribeHook;)Lorg/jwcarman/odyssey/core/SubscriberConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [9]
+      indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onSubscribeSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]
-    - line: 94
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 95
       method: onSubscribe
       methodDesc: ()Lorg/jwcarman/odyssey/core/SubscriberConfig$SubscribeHook;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -378,8 +410,8 @@ files:
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
         org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 98
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 99
       method: timeout
       methodDesc: ()Ljava/time/Duration;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -388,8 +420,9 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:timeoutSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest]
-    - line: 102
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 103
       method: keepAliveInterval
       methodDesc: ()Ljava/time/Duration;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -398,8 +431,9 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:keepAliveIntervalSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 106
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 107
       method: mapper
       methodDesc: ()Lorg/jwcarman/odyssey/core/SseEventMapper;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -407,9 +441,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:mapperSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 110
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 111
       method: onCompleted
       methodDesc: ()Ljava/lang/Runnable;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -418,8 +453,8 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onCompletedSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 114
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 115
       method: onExpired
       methodDesc: ()Ljava/lang/Runnable;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -429,7 +464,7 @@ files:
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
         org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 118
+    - line: 119
       method: onDeleted
       methodDesc: ()Ljava/lang/Runnable;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -439,7 +474,7 @@ files:
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
         org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 122
+    - line: 123
       method: onErrored
       methodDesc: ()Ljava/util/function/Consumer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -447,9 +482,10 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onErroredSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 126
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 127
       method: onCancelled
       methodDesc: ()Ljava/lang/Runnable;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -458,7 +494,73 @@ files:
       killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:onCancelledSetterReturnsThisAndPersists()]
       killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 131
+      method: requireNotNegative
+      methodDesc: (Ljava/time/Duration;)Ljava/time/Duration;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[nested-class:When_a_setting_is_not_valid]/[method:rejects_a_negative_timeout()]
+      killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 131
+      method: requireNotNegative
+      methodDesc: (Ljava/time/Duration;)Ljava/time/Duration;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:timeoutSetterReturnsThisAndPersists()]
+      killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 134
+      method: requireNotNegative
+      methodDesc: (Ljava/time/Duration;)Ljava/time/Duration;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:timeoutSetterReturnsThisAndPersists()]
+      killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 138
+      method: requirePositive
+      methodDesc: (Ljava/time/Duration;)Ljava/time/Duration;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[nested-class:When_a_setting_is_not_valid]/[test-template:rejects_a_keep_alive_that_is_not_positive(java.time.Duration)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 138
+      method: requirePositive
+      methodDesc: (Ljava/time/Duration;)Ljava/time/Duration;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:keepAliveIntervalSetterReturnsThisAndPersists()]
+      killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 141
+      method: requirePositive
+      methodDesc: (Ljava/time/Duration;)Ljava/time/Duration;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest]/[method:keepAliveIntervalSetterReturnsThisAndPersists()]
+      killingTestClass: org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.DefaultSubscriberConfigTest, org.jwcarman.odyssey.engine.InMemoryEndToEndTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: DeliveredEvent.java
   classes:
   - name: org.jwcarman.odyssey.core.DeliveredEvent
@@ -472,7 +574,7 @@ files:
       killingTest: org.jwcarman.odyssey.core.DeliveredEventTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.DeliveredEventTest]/[method:nullMetadataBecomesEmptyMap()]
       killingTestClass: org.jwcarman.odyssey.core.DeliveredEventTest
       coveringTestClasses: [org.jwcarman.odyssey.core.DeliveredEventTest, org.jwcarman.odyssey.core.SseEventMapperTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 57
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)V
@@ -482,7 +584,7 @@ files:
       killingTest: org.jwcarman.odyssey.core.DeliveredEventTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.DeliveredEventTest]/[method:metadataIsDefensivelyCopied()]
       killingTestClass: org.jwcarman.odyssey.core.DeliveredEventTest
       coveringTestClasses: [org.jwcarman.odyssey.core.DeliveredEventTest, org.jwcarman.odyssey.core.SseEventMapperTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: OdysseyAutoConfiguration.java
   classes:
   - name: org.jwcarman.odyssey.autoconfigure.OdysseyAutoConfiguration
@@ -511,7 +613,7 @@ files:
   classes:
   - name: org.jwcarman.odyssey.core.SseEventMapper
     mutants:
-    - line: 103
+    - line: 108
       method: defaultMapper
       methodDesc: (Ltools/jackson/databind/ObjectMapper;)Lorg/jwcarman/odyssey/core/SseEventMapper;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -520,15 +622,17 @@ files:
       killingTest: org.jwcarman.odyssey.core.SseEventMapperTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.SseEventMapperTest]/[method:terminalDefaultReturnsEmptyForEveryState()]
       killingTestClass: org.jwcarman.odyssey.core.SseEventMapperTest
       coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 106
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 111
       method: lambda$defaultMapper$0
       methodDesc: (Ltools/jackson/databind/ObjectMapper;Lorg/jwcarman/odyssey/core/DeliveredEvent;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [17]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 106
+      coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 111
       method: lambda$defaultMapper$0
       methodDesc: (Ltools/jackson/databind/ObjectMapper;Lorg/jwcarman/odyssey/core/DeliveredEvent;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -536,8 +640,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.core.SseEventMapperTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.SseEventMapperTest]/[method:defaultMapperHandlesNullEventType()]
       killingTestClass: org.jwcarman.odyssey.core.SseEventMapperTest
-      coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 109
+      coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 114
       method: lambda$defaultMapper$0
       methodDesc: (Ltools/jackson/databind/ObjectMapper;Lorg/jwcarman/odyssey/core/DeliveredEvent;)Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -545,7 +650,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.core.SseEventMapperTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.core.SseEventMapperTest]/[method:defaultMapperProducesSseEvent()]
       killingTestClass: org.jwcarman.odyssey.core.SseEventMapperTest
-      coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+      coveringTestClasses: [org.jwcarman.odyssey.core.SseEventMapperTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: SseJournalAdapter.java
   classes:
   - name: org.jwcarman.odyssey.engine.SseJournalAdapter
@@ -568,7 +674,8 @@ files:
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchSuccessPathDelegatesToAdapter()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 85
       method: begin
       methodDesc: ()V
@@ -578,7 +685,8 @@ files:
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:beginWiresOnCompletionCallbackToClose()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 87
       method: lambda$begin$0
       methodDesc: ()V
@@ -597,7 +705,8 @@ files:
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:beginWiresOnErrorCallbackToClose()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 91
       method: lambda$begin$1
       methodDesc: (Ljava/lang/Throwable;)V
@@ -606,7 +715,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:beginWiresOnErrorCallbackToClose()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 93
       method: begin
       methodDesc: ()V
@@ -616,7 +725,8 @@ files:
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:beginWiresOnTimeoutCallbackToClose()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 95
       method: lambda$begin$2
       methodDesc: ()V
@@ -625,8 +735,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:beginWiresOnTimeoutCallbackToClose()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 101
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 102
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -634,8 +744,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:closeIsIdempotent()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 101
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 102
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -643,8 +754,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:closeIsIdempotent()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 103
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 104
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -652,8 +764,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:closeIsIdempotent()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 111
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 112
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -662,16 +775,18 @@ files:
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsKeepAliveOnTimeout()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 112
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 113
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [24]
-      status: SURVIVED
+      status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 115
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 116
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -680,8 +795,9 @@ files:
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsKeepAliveOnTimeout()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 115
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 116
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -689,8 +805,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsKeepAliveOnTimeout()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 117
+      coveringTestClasses: [org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 118
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -698,8 +815,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsKeepAliveOnTimeout()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 120
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 121
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -707,8 +824,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsEventOnValue()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 124
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 125
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -716,257 +833,422 @@ files:
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsKeepAliveOnTimeout()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 129
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [148]
+      indexes: [144]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:trySendTerminalHandlesMapperException()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 135
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 134
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [182]
+      indexes: [174]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnExpired()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 141
+    - line: 139
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [216]
+      indexes: [204]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnDeleted()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 147
+    - line: 149
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [260]
+      indexes: [262]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesNormallyOnErroredWhenMapperEmitsInBandFrame()]
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnCancelled()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 148
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 154
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [264]
+      indexes: [275]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 148
+      killingTest: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]/[nested-class:When_the_instance_shuts_down]/[method:reports_the_cancellation_even_if_it_was_not_waiting_for_an_event()]
+      killingTestClass: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 154
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [264]
+      indexes: [275]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesNormallyOnErroredWhenMapperEmitsInBandFrame()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+      killingTest: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]/[nested-class:When_the_instance_shuts_down]/[method:sends_the_closing_event_and_reports_the_cancellation()]
+      killingTestClass: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 156
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [303]
+      indexes: [279]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnCancelled()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 164
+      killingTest: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]/[nested-class:When_the_instance_shuts_down]/[method:reports_the_cancellation_even_if_it_was_not_waiting_for_an_event()]
+      killingTestClass: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 160
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [355]
+      indexes: [319]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:writerLoopHandlesMidStreamJournalExpiredException()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 167
+    - line: 163
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [373]
+      indexes: [337]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:closesOnSendIOException()]
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:treatsAnAlreadyCompletedEmitterAsADisconnect()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 174
+    - line: 165
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [397]
+      indexes: [350]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:swallowsRuntimeExceptionFromEmitterCompleteWithErrorWhenContainerAlreadyClosed()]
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:ignoresAMapperFailureOnceTheConnectionHasEnded()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 174
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 165
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [397]
-      status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:writerLoopHandlesMidStreamJournalExpiredException()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 175
-      method: writerLoop
-      methodDesc: ()V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [403]
+      indexes: [350]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:swallowsRuntimeExceptionFromEmitterCompleteWithErrorWhenContainerAlreadyClosed()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 177
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 171
       method: writerLoop
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [410]
+      indexes: [379]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:writerLoopHandlesMidStreamJournalExpiredException()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 193
-      method: sendEvent
-      methodDesc: (Lorg/jwcarman/substrate/journal/JournalEntry;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [45]
-      status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsEventOnValue()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 197
-      method: sendComment
-      methodDesc: (Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [8]
-      status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsKeepAliveOnTimeout()]
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:reportsAFrameThatCannotBeWrittenAsAnError()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
-        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 210
-      method: trySendTerminal
-      methodDesc: (Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [26]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 212
-      method: trySendTerminal
-      methodDesc: (Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [39]
-      status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesNormallyOnErroredWhenMapperEmitsInBandFrame()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 212
-      method: trySendTerminal
-      methodDesc: (Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [39]
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 175
+      method: writerLoop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [384]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 217
-      method: sendTerminalFrame
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;)Z
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 175
+      method: writerLoop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [384]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:swallowsRuntimeExceptionFromEmitterCompleteWhenContainerAlreadyClosed()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 176
+      method: writerLoop
+      methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [6]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 218
-      method: sendTerminalFrame
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [11]
+      indexes: [390]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 178
+      method: writerLoop
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [397]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:swallowsRuntimeExceptionFromEmitterCompleteWhenContainerAlreadyClosed()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 187
+      method: endWith
+      methodDesc: (Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;Ljava/lang/Runnable;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnExpired()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 198
+      method: endWithError
+      methodDesc: (Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 198
+      method: lambda$endWithError$0
+      methodDesc: (Ljava/lang/Throwable;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 199
+      method: endWithError
+      methodDesc: (Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [28]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesNormallyOnErroredWhenMapperEmitsInBandFrame()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 221
-      method: sendTerminalFrame
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [26]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 232
-      method: fireTerminalExpired
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 199
+      method: endWithError
+      methodDesc: (Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 199
+      method: endWithError
+      methodDesc: (Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 208
+      method: endCancelled
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnCancelled()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 208
+      method: endCancelled
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]/[nested-class:When_the_connection_ends_first]/[method:a_timeout_reaches_no_callback_and_sends_no_closing_event()]
+      killingTestClass: org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 209
+      method: endCancelled
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:emitsTerminalOnCancelled()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 222
+      method: sendEvent
+      methodDesc: (Lorg/jwcarman/substrate/journal/JournalEntry;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:sendsEventOnValue()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 226
+      method: sendComment
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:treatsAnAlreadyCompletedEmitterAsADisconnect()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 237
+      method: send
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchHandlesIOExceptionWhenSendingExpiredFrame()]
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:treatsAnAlreadyCompletedEmitterAsADisconnect()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
+        org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 239
+      method: send
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:treatsAnAlreadyCompletedEmitterAsADisconnect()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 233
+    - line: 239
+      method: send
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter$SseEventBuilder;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:reportsAFrameThatCannotBeWrittenAsAnError()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+    - line: 257
+      method: trySendTerminal
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 257
+      method: trySendTerminal
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchSendsTerminalExpiredFrameWhenMapperProvidesOne()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 258
+      method: trySendTerminal
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesWithErrorOnErroredWhenMapperDoesNotEmitFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 260
+      method: trySendTerminal
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchSendsTerminalExpiredFrameWhenMapperProvidesOne()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 261
+      method: trySendTerminal
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:completesNormallyOnErroredWhenMapperEmitsInBandFrame()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 264
+      method: trySendTerminal
+      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;Lorg/jwcarman/odyssey/core/SseEventMapper$TerminalState;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [57]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+    - line: 271
+      method: runQuietly
+      methodDesc: (Ljava/lang/Runnable;Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchFiresTerminalExpiredWhenSupplierThrows()]
+      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
+      coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
+        org.jwcarman.odyssey.engine.SseJournalAdapterTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 284
       method: fireTerminalExpired
       methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [11]
+      indexes: [16]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchFiresTerminalExpiredWhenSupplierThrows()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 234
+    - line: 285
       method: fireTerminalExpired
       methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [15]
+      indexes: [20]
       status: KILLED
       killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchHandlesMapperExceptionInFireTerminalExpired()]
       killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 246
-      method: sendExpiredFrame
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
+- name: SseProperties.java
+  classes:
+  - name: org.jwcarman.odyssey.autoconfigure.SseProperties
+    mutants:
+    - line: 37
+      method: <init>
+      methodDesc: (Ljava/time/Duration;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [31]
+      indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchHandlesOnExpiredCallbackException()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 246
-      method: sendExpiredFrame
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
+      killingTest: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest]/[test-template:invalidValuesStopTheApplicationFromStarting(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest
+      coveringTestClasses: [org.jwcarman.odyssey.autoconfigure.OdysseyAutoConfigurationTest,
+        org.jwcarman.odyssey.autoconfigure.OdysseyConfigurationMetadataTest, org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest,
+        org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest, org.jwcarman.odyssey.engine.DefaultOdysseyTest,
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 37
+      method: <init>
+      methodDesc: (Ljava/time/Duration;Ljava/time/Duration;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [31]
+      indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchHandlesIOExceptionWhenSendingExpiredFrame()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 250
-      method: sendExpiredFrame
-      methodDesc: (Lorg/springframework/web/servlet/mvc/method/annotation/SseEmitter;Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [42]
+      killingTest: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest]/[method:defaultValues()]
+      killingTestClass: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest
+      coveringTestClasses: [org.jwcarman.odyssey.autoconfigure.OdysseyAutoConfigurationTest,
+        org.jwcarman.odyssey.autoconfigure.OdysseyConfigurationMetadataTest, org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest,
+        org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest, org.jwcarman.odyssey.engine.DefaultOdysseyTest,
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 40
+      method: <init>
+      methodDesc: (Ljava/time/Duration;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchHandlesIOExceptionWhenSendingExpiredFrame()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
-    - line: 259
-      method: runOnExpiredQuietly
-      methodDesc: (Lorg/jwcarman/odyssey/engine/DefaultSubscriberConfig;Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [5]
+      killingTest: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest]/[test-template:invalidValuesStopTheApplicationFromStarting(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest
+      coveringTestClasses: [org.jwcarman.odyssey.autoconfigure.OdysseyAutoConfigurationTest,
+        org.jwcarman.odyssey.autoconfigure.OdysseyConfigurationMetadataTest, org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest,
+        org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest, org.jwcarman.odyssey.engine.DefaultOdysseyTest,
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
+    - line: 40
+      method: <init>
+      methodDesc: (Ljava/time/Duration;Ljava/time/Duration;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [30]
       status: KILLED
-      killingTest: org.jwcarman.odyssey.engine.SseJournalAdapterTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.engine.SseJournalAdapterTest]/[method:launchFiresTerminalExpiredWhenSupplierThrows()]
-      killingTestClass: org.jwcarman.odyssey.engine.SseJournalAdapterTest
-      coveringTestClasses: [org.jwcarman.odyssey.engine.SseJournalAdapterTest]
+      killingTest: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest]/[method:defaultValues()]
+      killingTestClass: org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest
+      coveringTestClasses: [org.jwcarman.odyssey.autoconfigure.OdysseyAutoConfigurationTest,
+        org.jwcarman.odyssey.autoconfigure.OdysseyConfigurationMetadataTest, org.jwcarman.odyssey.autoconfigure.OdysseyPropertiesTest,
+        org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest, org.jwcarman.odyssey.engine.DefaultOdysseyTest,
+        org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: StoredEvent.java
   classes:
   - name: org.jwcarman.odyssey.engine.StoredEvent
@@ -981,7 +1263,7 @@ files:
       killingTestClass: org.jwcarman.odyssey.engine.StoredEventTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
         org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
-        org.jwcarman.odyssey.engine.StoredEventTest]
+        org.jwcarman.odyssey.engine.StoredEventTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
     - line: 26
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
@@ -992,7 +1274,7 @@ files:
       killingTestClass: org.jwcarman.odyssey.engine.StoredEventTest
       coveringTestClasses: [org.jwcarman.odyssey.engine.DefaultOdysseyStreamTest,
         org.jwcarman.odyssey.engine.InMemoryEndToEndTest, org.jwcarman.odyssey.engine.SseJournalAdapterTest,
-        org.jwcarman.odyssey.engine.StoredEventTest]
+        org.jwcarman.odyssey.engine.StoredEventTest, org.jwcarman.odyssey.engine.SubscriptionOverSpringMvcTest]
 - name: TtlPolicy.java
   classes:
   - name: org.jwcarman.odyssey.core.TtlPolicy
