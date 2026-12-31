@@ -34,6 +34,21 @@ All notable changes to this project will be documented in this file.
   is no longer asked for a closing event it could not send. It now does fire when the instance shuts
   down while the subscriber is busy.
 
+### Requirements
+
+- Spring Boot 4.2.1 (was 4.1.1), which codec 0.12.0 and substrate 0.13.0 are built with.
+- codec 0.12.0 (was 0.10.0) and substrate 0.13.0 (was 0.10.0). These move together:
+  codec 0.11.0 replaced its own `TypeRef` with Specular's, which substrate's factories
+  expose, so substrate 0.12.0 and earlier do not work with it. Odyssey's own API and
+  sources did not change. To upgrade:
+  - Move your substrate backend module to 0.13.0, and any `codec-bom` import of your own
+    to 0.12.0.
+  - On `substrate-postgresql`, follow substrate 0.12.0's upgrade notes: the schema now
+    comes from a Liquibase changelog, so your application needs
+    `spring-boot-starter-liquibase`, and the `auto-create-schema` properties are gone.
+  - If you also use codec or substrate directly, see their changelogs for the changes to
+    `TypeRef`, the `CodecFactory` beans and substrate's callback `subscribe` methods.
+
 ## [0.11.0] - 2026-09-22
 
 ### Changed
