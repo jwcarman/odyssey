@@ -33,10 +33,13 @@ Odyssey, with the Spring Boot starter for its connection. For Redis:
 | Cassandra | `substrate-cassandra` |
 | MongoDB | `substrate-mongodb` |
 | DynamoDB | `substrate-dynamodb` |
-| RabbitMQ | `substrate-rabbitmq` |
 
 The backends differ in how they [expire events and streams](lifetimes.md#what-your-backend-enforces).
 Only PostgreSQL enforces the whole `TtlPolicy`.
+
+!!! warning "RabbitMQ does not store events"
+    From Substrate 0.13.0, `substrate-rabbitmq` only carries notifications between instances. Add
+    one of the backends above beside it, or events are kept in memory on each instance.
 
 Odyssey finds the backend by itself. Connection settings are Spring Boot's own, such as
 `spring.data.redis.host`, and each module's settings are in the [Substrate
