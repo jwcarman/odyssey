@@ -24,6 +24,30 @@ Odyssey, with the Spring Boot starter for its connection. For Redis:
 </dependency>
 ```
 
+For PostgreSQL:
+
+```xml
+<dependency>
+    <groupId>org.jwcarman.substrate</groupId>
+    <artifactId>substrate-postgresql</artifactId>
+    <version>0.10.0</version>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-jdbc</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <scope>runtime</scope>
+</dependency>
+```
+
+Point `spring.datasource.url` at the same database on every instance. Substrate 0.10.0 creates its
+tables when the application starts. From Substrate 0.12.0 they come from a Liquibase changelog, and
+you also need `spring-boot-starter-liquibase`; the [Substrate
+changelog](https://github.com/jwcarman/substrate/blob/main/CHANGELOG.md) has the steps.
+
 | Backend | Artifact in `org.jwcarman.substrate` |
 |---|---|
 | Redis | `substrate-redis` |

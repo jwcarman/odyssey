@@ -23,7 +23,8 @@ SseEmitter emitter =
 When no event arrives for `keepAliveInterval`, Odyssey sends a comment, which clients ignore. It
 keeps proxies from closing a quiet connection, and it is how Odyssey notices that a client has gone.
 Keep it shorter than your proxy's idle timeout. The default is 30 seconds. It must be longer than
-zero: keep-alives cannot be turned off.
+zero: keep-alives cannot be turned off. Odyssey 0.11.0 does not reject zero, but sends keep-alives
+without pause.
 
 Both defaults are [configuration properties](../reference/configuration.md).
 
@@ -84,6 +85,16 @@ class ClosingMapper<T> implements SseEventMapper<T> {
 Keep `id(event.id())` in any mapper you write from scratch. Without it a client has nothing to
 resume from.
 
+## Send only some events
+
+Odyssey cannot filter a stream for one subscriber. A mapper must return a frame for every event:
+returning `null` is an error, and breaks the connection. Instead:
+
+- **Use separate streams**, such as `orders:eu` and `orders:us`, when subscribers want different
+  events, and always when they may not see each other's. Publish to each stream an event belongs to.
+- **Ignore them in the browser.** `EventSource` only calls the listeners you add, so give events a
+  type, and listen for the types you want. The others are still sent, so this hides nothing.
+
 ## How a subscription ends
 
 | State | What happened | Callback |
@@ -91,12 +102,19 @@ resume from.
 | `Completed` | the stream was completed and every event delivered | `onCompleted` |
 | `Expired` | the stream's time ran out ([PostgreSQL and in-memory only](lifetimes.md#what-your-backend-enforces)) | `onExpired` |
 | `Deleted` | the stream was deleted | `onDeleted` |
-| `Errored` | the backend failed, an event could not be read, or your mapper threw | `onErrored` |
+| `Errored` | the backend failed; from Odyssey 0.12.0 also when an event could not be read, or your mapper threw | `onErrored` |
 | `Cancelled` | this instance is shutting down; the stream lives on | `onCancelled` |
 
 The callbacks are for logging and metrics. They run after the closing event, if there is one, and
-before the connection closes. An exception from a callback is logged and changes nothing. A client
-that simply goes away, or a timeout, reaches none of these states.
+before the connection closes. A client that simply goes away, or a timeout, reaches none of these
+states, so there is no callback for it.
+
+!!! note "In Odyssey 0.11.0"
+
+    - An event that cannot be read, or a mapper that throws, closes the connection without reaching
+      `Errored`: no closing event, and no `onErrored`.
+    - `onCancelled` can also run when a client goes away or times out.
+    - An exception from a callback ends the connection with an error. From 0.12.0 it is only logged.
 
 If your mapper sends no frame for `Errored`, Odyssey closes the connection with
 `completeWithError`, so Spring MVC's own error handling sees it.
@@ -105,7 +123,8 @@ If your mapper sends no frame for `Errored`, Odyssey closes the connection with
 
     A browser reconnects after an error and resumes from the last event it received, so it meets the
     same unreadable event again. If the shape of your payload can change while streams are open, send
-    a closing event for `Errored` and have the client stop when it gets one.
+    a closing event for `Errored` and have the client stop when it gets one. This needs Odyssey
+    0.12.0.
 
 There is no application-wide customizer. Set the common defaults as properties, and put anything
 else you repeat in a method of your own.
