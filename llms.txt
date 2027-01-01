@@ -15,7 +15,7 @@ Maven coordinates: `org.jwcarman.odyssey:odyssey`. Add `org.jwcarman.codec:codec
 - Odyssey has no access control. Check that the caller may read a stream before opening it.
 - To reach many users, have them subscribe to one stream and publish to it once.
 - Not supported: events from the client, listing streams, counting subscribers, metadata on events, filtering for one subscriber. A mapper must never return null.
-- `resume` with an expired id continues at the oldest event still kept, without telling the client. An id from another backend fails.
+- `resume` with an expired id continues at the oldest event still kept, without telling the client. If the whole stream is gone, opening its name makes a new, empty one: check your own records first, and answer 204 to stop `EventSource`. An id from another backend fails.
 - Each of the three also takes a `SubscriberCustomizer<T>`: `cfg -> cfg.timeout(...).keepAliveInterval(...).mapper(...).onCompleted(...)`.
 - `TtlPolicy(inactivityTtl, entryTtl, retentionTtl)`: the stream's creator sets the inactivity TTL. The entry and retention TTLs come from the handle that publishes or completes.
 - Only PostgreSQL and the in-memory backend enforce the whole `TtlPolicy`. Elsewhere idle streams never expire, so always `complete()` or `delete()`. On Redis each publish resets the whole stream's expiry to its entry TTL, so use one entry TTL per stream.
