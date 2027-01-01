@@ -41,10 +41,61 @@ connected are lost: see [Background Jobs](background-jobs.md).
 - **The event has expired.** `resume` continues with the oldest event that is still kept. Nothing
   tells the client that it missed some. Keep events longer than the longest absence you want to
   cover, with [`entryTtl`](lifetimes.md), or have the client reload its state when it reconnects.
+- **The whole stream has expired, or was deleted.** Opening its name has just made [a new, empty
+  stream](lifetimes.md#a-name-can-be-used-again), so `resume` succeeds and waits for new events. The
+  client gets no error and no `Expired` state, which is for subscribers that are connected when the
+  time runs out.
 - **The id is not one of this backend's.** The stream fails, and a browser that retries with the
   same id fails again. Each backend has its own id format, so this also happens to clients that
   are still connected when you change the backend. Treat an id as opaque: store it and send it back,
   but never build or parse one.
+
+Odyssey cannot tell a new stream from one that is gone, so keep that in your own records, and check
+them before you open the stream. Answer `204 No Content` when it is gone: `EventSource` then stops
+reconnecting.
+
+```java
+import org.jwcarman.odyssey.core.Odyssey;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+record ExportEvent(String message) {}
+
+/** Your own record of the work. */
+interface Exports {
+  /** True once the export's stream has expired or been deleted. */
+  boolean isGone(String id);
+}
+
+@RestController
+class ExportController {
+
+  private final Odyssey odyssey;
+  private final Exports exports;
+
+  ExportController(Odyssey odyssey, Exports exports) {
+    this.odyssey = odyssey;
+    this.exports = exports;
+  }
+
+  @GetMapping(path = "/exports/{id}/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+  ResponseEntity<SseEmitter> stream(
+      @PathVariable String id,
+      @RequestHeader(name = "Last-Event-ID", required = false) String lastEventId) {
+    if (exports.isGone(id)) {
+      return ResponseEntity.noContent().build();
+    }
+    var export = odyssey.stream("export:" + id, ExportEvent.class);
+    return ResponseEntity.ok(
+        lastEventId == null ? export.replay(10_000) : export.resume(lastEventId));
+  }
+}
+```
 
 ## Broadcast to many users
 
@@ -206,6 +257,6 @@ handle does not bring back a stream that has expired.
 | Receive events from the client, as a WebSocket does | post to an ordinary endpoint, and publish from there |
 | List the streams that exist | keep your own record of the ids you use in names |
 | Count a stream's subscribers, or say who they are | nothing: Odyssey does not track them across instances |
-| Attach metadata or headers to an event | add fields to the event type; `DeliveredEvent.metadata()` is always empty |
+| Attach metadata or headers to an event | add [fields to the event type](subscribers.md#add-metadata-a-retry-time-or-response-headers); `DeliveredEvent.metadata()` is always empty |
 | Send a subscriber only some events | [separate streams](subscribers.md#send-only-some-events), or ignore them in the client |
 | Return a `Flux`, or run on WebFlux | return the `SseEmitter` from a Spring MVC controller |

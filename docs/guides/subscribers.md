@@ -85,6 +85,77 @@ class ClosingMapper<T> implements SseEventMapper<T> {
 Keep `id(event.id())` in any mapper you write from scratch. Without it a client has nothing to
 resume from.
 
+## Add metadata, a retry time or response headers
+
+**Metadata on an event.** `publish` takes an event type and a payload, nothing else, and
+`DeliveredEvent.metadata()` is always empty. Put what you need in the payload:
+
+```java
+record OrderEvent(String orderId, String status, String changedBy) {}
+```
+
+**Other SSE fields.** An SSE frame has an id, an event type, data, a `retry` time and comments. SSE
+has no custom fields. A mapper can add the last two to Odyssey's own frames:
+
+```java
+import org.jwcarman.odyssey.core.DeliveredEvent;
+import org.jwcarman.odyssey.core.SseEventMapper;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter.SseEventBuilder;
+import tools.jackson.databind.ObjectMapper;
+
+/** Odyssey's own mapping, plus how long a browser waits before it reconnects. */
+class RetryMapper<T> implements SseEventMapper<T> {
+
+  private static final long RETRY_MILLIS = 5_000;
+
+  private final SseEventMapper<T> events;
+
+  RetryMapper(ObjectMapper objectMapper) {
+    this.events = SseEventMapper.defaultMapper(objectMapper);
+  }
+
+  @Override
+  public SseEventBuilder map(DeliveredEvent<T> event) {
+    return events.map(event).reconnectTime(RETRY_MILLIS);
+  }
+}
+```
+
+Use it with `orders.subscribe(cfg -> cfg.mapper(new RetryMapper<>(objectMapper)))`.
+
+**HTTP response headers.** They belong to the connection, not to an event, so the controller sets
+them. Return the emitter in a `ResponseEntity`. This one asks nginx not to buffer the stream:
+
+```java
+import org.jwcarman.odyssey.core.Odyssey;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+record PriceChange(String product, long cents) {}
+
+@RestController
+class PriceController {
+
+  private final Odyssey odyssey;
+
+  PriceController(Odyssey odyssey) {
+    this.odyssey = odyssey;
+  }
+
+  @GetMapping(path = "/prices/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+  ResponseEntity<SseEmitter> stream(
+      @RequestHeader(name = "Last-Event-ID", required = false) String lastEventId) {
+    var prices = odyssey.stream("prices", PriceChange.class);
+    SseEmitter emitter = lastEventId == null ? prices.subscribe() : prices.resume(lastEventId);
+    return ResponseEntity.ok().header("X-Accel-Buffering", "no").body(emitter);
+  }
+}
+```
+
 ## Send only some events
 
 Odyssey cannot filter a stream for one subscriber. A mapper must return a frame for every event:
@@ -100,7 +171,7 @@ returning `null` is an error, and breaks the connection. Instead:
 | State | What happened | Callback |
 |---|---|---|
 | `Completed` | the stream was completed and every event delivered | `onCompleted` |
-| `Expired` | the stream's time ran out ([PostgreSQL and in-memory only](lifetimes.md#what-your-backend-enforces)) | `onExpired` |
+| `Expired` | the stream's time ran out while this subscriber was connected ([PostgreSQL and in-memory only](lifetimes.md#what-your-backend-enforces)) | `onExpired` |
 | `Deleted` | the stream was deleted | `onDeleted` |
 | `Errored` | the backend failed; from Odyssey 0.12.0 also when an event could not be read, or your mapper threw | `onErrored` |
 | `Cancelled` | this instance is shutting down; the stream lives on | `onCancelled` |
