@@ -95,7 +95,8 @@ plugins:
           - index.md: what Odyssey is and when to use it
           - guides/getting-started.md: dependencies, the first stream, publishing, subscribing and resuming
         Guides:
-          - guides/streams.md: the OdysseyStream handle, names, types, and where a subscriber starts
+          - guides/streams.md: the OdysseyStream handle, names, types, where a subscriber starts, broadcasting, access control, and what is not supported
+          - guides/background-jobs.md: streaming a job's progress or an LLM's answer without losing early events
           - guides/lifetimes.md: the three TTLs, whose policy applies, and what happens when a stream ends
           - guides/subscribers.md: timeouts, keep-alives, custom SSE frames, closing events and callbacks
           - guides/clustering.md: choosing a backend and running more than one instance
@@ -113,6 +114,7 @@ nav:
   - Guides:
       - Getting Started: guides/getting-started.md
       - Streams: guides/streams.md
+      - Background Jobs: guides/background-jobs.md
       - Lifetimes: guides/lifetimes.md
       - Subscribers: guides/subscribers.md
       - Clustering: guides/clustering.md

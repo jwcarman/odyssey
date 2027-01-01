@@ -20,16 +20,39 @@ Odyssey stores each event before it is delivered. Any instance can publish, any 
 the stream, and a client that reconnects continues after the last event it saw.
 
 ```java
-@PostMapping("/orders")
-String publish(@RequestBody OrderEvent event) {
-  return odyssey.stream("orders", OrderEvent.class).publish("order", event);
-}
+import org.jwcarman.odyssey.core.Odyssey;
+import org.jwcarman.odyssey.core.OdysseyStream;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-@GetMapping(path = "/orders/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-SseEmitter stream(
-    @RequestHeader(name = "Last-Event-ID", required = false) String lastEventId) {
-  var orders = odyssey.stream("orders", OrderEvent.class);
-  return lastEventId == null ? orders.subscribe() : orders.resume(lastEventId);
+record OrderEvent(String orderId, String status) {}
+
+@RestController
+class OrderController {
+
+  private final Odyssey odyssey;
+
+  OrderController(Odyssey odyssey) {
+    this.odyssey = odyssey;
+  }
+
+  @PostMapping("/orders")
+  String publish(@RequestBody OrderEvent event) {
+    OdysseyStream<OrderEvent> orders = odyssey.stream("orders", OrderEvent.class);
+    return orders.publish("order", event);
+  }
+
+  @GetMapping(path = "/orders/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+  SseEmitter stream(
+      @RequestHeader(name = "Last-Event-ID", required = false) String lastEventId) {
+    OdysseyStream<OrderEvent> orders = odyssey.stream("orders", OrderEvent.class);
+    return lastEventId == null ? orders.subscribe() : orders.resume(lastEventId);
+  }
 }
 ```
 

@@ -113,6 +113,7 @@ keep-alives, and cleans up when a client leaves.
 
 - [Getting Started](https://jwcarman.org/odyssey/guides/getting-started/)
 - [Streams](https://jwcarman.org/odyssey/guides/streams/): publish, subscribe, resume and replay
+- [Background Jobs](https://jwcarman.org/odyssey/guides/background-jobs/): stream a job's progress or an LLM's answer
 - [Lifetimes](https://jwcarman.org/odyssey/guides/lifetimes/): how long events are kept, and how a stream ends
 - [Subscribers](https://jwcarman.org/odyssey/guides/subscribers/): timeouts, custom frames and closing events
 - [Testing](https://jwcarman.org/odyssey/guides/testing/)

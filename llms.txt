@@ -11,6 +11,11 @@ Maven coordinates: `org.jwcarman.odyssey:odyssey`. Add `org.jwcarman.codec:codec
 - `publish(data)` and `publish(eventType, data)` return the event id. That id is the SSE `Last-Event-ID`.
 - `subscribe()`, `resume(lastEventId)` and `replay(count)` return an `SseEmitter` that is already being written to. Return it from the controller; do not send to it, complete it or start a thread for it.
 - In a controller, read the `Last-Event-ID` header and call `resume` when it is present, `subscribe` when it is not.
+- For a stream that belongs to one job or one LLM answer, call `replay(10_000)` instead of `subscribe` on the first connection, or events published before the client connects are lost. Always `complete()` it in `finally`.
+- Odyssey has no access control. Check that the caller may read a stream before opening it.
+- To reach many users, have them subscribe to one stream and publish to it once.
+- Not supported: events from the client, listing streams, counting subscribers, metadata on events, filtering for one subscriber. A mapper must never return null.
+- `resume` with an expired id continues at the oldest event still kept, without telling the client. An id from another backend fails.
 - Each of the three also takes a `SubscriberCustomizer<T>`: `cfg -> cfg.timeout(...).keepAliveInterval(...).mapper(...).onCompleted(...)`.
 - `TtlPolicy(inactivityTtl, entryTtl, retentionTtl)`: the stream's creator sets the inactivity TTL. The entry and retention TTLs come from the handle that publishes or completes.
 - Only PostgreSQL and the in-memory backend enforce the whole `TtlPolicy`. Elsewhere idle streams never expire, so always `complete()` or `delete()`. On Redis each publish resets the whole stream's expiry to its entry TTL, so use one entry TTL per stream.
@@ -28,7 +33,8 @@ Maven coordinates: `org.jwcarman.odyssey:odyssey`. Add `org.jwcarman.codec:codec
 
 ## Guides
 
-- [Streams](https://jwcarman.org/odyssey/guides/streams/index.md): the handle, names, types and where a subscriber starts
+- [Streams](https://jwcarman.org/odyssey/guides/streams/index.md): the handle, names, types, where a subscriber starts, broadcasting, access control and what is not supported
+- [Background Jobs](https://jwcarman.org/odyssey/guides/background-jobs/index.md): a job's progress or an LLM's answer, without losing early events
 - [Lifetimes](https://jwcarman.org/odyssey/guides/lifetimes/index.md): TTLs and how a stream ends
 - [Subscribers](https://jwcarman.org/odyssey/guides/subscribers/index.md): timeouts, custom frames, closing events and callbacks
 - [Testing](https://jwcarman.org/odyssey/guides/testing/index.md): testing an SSE endpoint in memory

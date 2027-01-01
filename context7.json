@@ -17,6 +17,10 @@
   "rules": [
     "Add org.jwcarman.odyssey:odyssey, org.jwcarman.codec:codec-autoconfigure and one Substrate backend module (such as org.jwcarman.substrate:substrate-redis). Without codec-autoconfigure the application fails to start with a missing JournalFactory bean.",
     "Odyssey uses virtual threads and no reactive types: do not wrap its streams in Reactor or WebFlux types.",
+    "Imports: Odyssey, OdysseyStream, TtlPolicy, SseEventMapper and DeliveredEvent are in org.jwcarman.odyssey.core. Return the SseEmitter from a Spring MVC controller as it is: Odyssey already writes to it.",
+    "subscribe() delivers only events published after it. For a stream made for one job or LLM answer, call replay(10_000) on the first connection and resume(lastEventId) on a reconnection, and complete() the stream in finally.",
+    "Odyssey has no access control: check that the caller may read a stream before calling odyssey.stream(...), or build its name from the signed-in user.",
+    "Not supported: events from client to server, listing streams, counting subscribers, event metadata, filtering events for one subscriber. An SseEventMapper must not return null.",
     "Check https://github.com/jwcarman/odyssey/blob/main/CHANGELOG.md against the Odyssey version in use: entries under Unreleased are not in any release yet."
   ]
 }
