@@ -25,11 +25,6 @@ client that reconnects continues after the last event it saw.
 
 **[Read the documentation](https://jwcarman.org/odyssey/)**
 
-## What's in a name?
-
-The name **Odyssey** is a nod to **SSE** (**S**erver-**S**ent **E**vents) hidden inside
-"Ody**SSE**y": a long journey of events, reliably delivered.
-
 ## Quick start
 
 You need Java 25 and Spring Boot 4, with Spring MVC.
@@ -210,6 +205,11 @@ manager via Spring's property layering -- don't commit it to source control.
 
 See the [contributing guide](https://github.com/jwcarman/.github/blob/main/CONTRIBUTING.md) before
 you open a pull request.
+
+## What's in a name?
+
+The name **Odyssey** is a nod to **SSE** (**S**erver-**S**ent **E**vents) hidden inside
+"Ody**SSE**y": a long journey of events, reliably delivered.
 
 ## Acknowledgements
 
